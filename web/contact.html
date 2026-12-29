@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — SS Enterprise | Gas &amp; Oil Burners</title>
+  <meta name="description" content="Contact SS Enterprise for industrial gas burners, oil burners, OEM spare parts, and combustion tuning services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <div class="ambient-glow ambient-glow--blue" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--amber" aria-hidden="true"></div>
+
+  <!-- Shared Header -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo_neon.jpg" alt="" class="brand__icon" />
+        <span class="brand__name">SS Enterprise</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link is-active">Contact Us</a>
+        <a href="admin.html" class="nav-link">Management</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <span class="heritage-pill">SINCE 1996</span>
+        <button type="button" class="btn btn--outline btn--sm" data-open-inquiry="Quick Callback Request">
+          Inquire
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="index.html" class="mobile-nav__link">Home</a>
+      <a href="products.html" class="mobile-nav__link">Products</a>
+      <a href="about.html" class="mobile-nav__link">About Us</a>
+      <a href="contact.html" class="mobile-nav__link is-active">Contact Us</a>
+      <a href="admin.html" class="mobile-nav__link">Management</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container reveal" style="--delay: 0ms;">
+        <span class="section__eyebrow">GET IN TOUCH</span>
+        <h1 class="page-hero__title">Contact SS Enterprise</h1>
+        <p class="page-hero__subtitle">
+          Request a burner quote, order genuine spare parts, or schedule on-site combustion tuning.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container contact-grid">
+        <div class="contact-card reveal" style="--delay: 60ms;">
+          <h2 class="contact-card__title">Send an Inquiry</h2>
+          <p class="contact-card__desc">Fill out the details below and our engineering desk will get back to you.</p>
+
+          <form id="contact-form" class="modal__form">
+            <div class="field-row">
+              <label class="field">
+                <span class="field__label">Full Name</span>
+                <input type="text" id="contact-name" class="field__input" placeholder="e.g. Rajesh Sharma" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Company / Plant Name</span>
+                <input type="text" id="contact-company" class="field__input" placeholder="e.g. Apex Thermal Works" />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field__label">Phone or Email</span>
+                <input type="text" id="contact-info" class="field__input" placeholder="+91 ... or email" required />
+              </label>
+              <label class="field">
+                <span class="field__label">System Interest</span>
+                <select id="contact-interest" class="field__input">
+                  <option>Gas Burners (Natural Gas / LPG)</option>
+                  <option>Oil Burners (Light / Heavy Oil)</option>
+                  <option>Dual-Fuel Burners</option>
+                  <option>Spare Parts (Nozzles &amp; Igniters)</option>
+                  <option>Service &amp; Combustion Tuning</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field__label">Project / Requirement Details</span>
+              <textarea id="contact-message" class="field__input field__textarea" rows="4" placeholder="Thermal capacity, fuel type, burner model, or spare part numbers..." required></textarea>
+            </label>
+
+            <div>
+              <button type="submit" class="btn btn--primary">Submit Message</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="contact-aside reveal" style="--delay: 140ms;">
+          <div class="info-box">
+            <span class="section__eyebrow">HERITAGE</span>
+            <h3 class="info-box__title">SS Enterprise</h3>
+            <p class="info-box__text">
+              Gas &amp; Oil Burners — Precision Combustion Systems &amp; Industrial Spares since 1996.
+            </p>
+          </div>
+
+          <div class="info-box">
+            <span class="section__eyebrow">LEADERSHIP</span>
+            <h3 class="info-box__title">Co-Owners</h3>
+            <p class="info-box__text">Praveen Jaiswal &nbsp;•&nbsp; Diya Jaiswal</p>
+          </div>
+
+          <div class="info-box">
+            <span class="section__eyebrow">SUPPORT SCOPE</span>
+            <h3 class="info-box__title">Engineering &amp; Spares</h3>
+            <p class="info-box__text">
+              New burner sizing, dual-fuel retrofits, OEM nozzles &amp; igniters, and scheduled combustion tuning.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer reveal" style="--delay: 80ms;">
+    <div class="container">
+      <div class="footer__card">
+        <span class="footer__label">CO-OWNERS</span>
+        <div class="footer__owners">
+          <span class="footer__owner">Praveen Jaiswal</span>
+          <span class="footer__dot" aria-hidden="true">•</span>
+          <span class="footer__owner">Diya Jaiswal</span>
+        </div>
+        <p class="footer__heritage">Trusted Combustion Engineering Since 1996</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Modal -->
+  <div id="inquiry-modal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div>
+          <span class="modal__eyebrow">SS ENTERPRISE</span>
+          <h3 class="modal__title" id="modal-title">Request Details</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-modal aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal__subtitle">Share your fuel type, capacity, or spare part requirement.</p>
+      <form id="inquiry-form" class="modal__form">
+        <label class="field">
+          <span class="field__label">Selected System / Topic</span>
+          <input type="text" id="inquiry-topic" class="field__input" readonly />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Your Name</span>
+            <input type="text" id="inquiry-name" class="field__input" placeholder="e.g. Rajesh Sharma" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Phone or Email</span>
+            <input type="text" id="inquiry-contact" class="field__input" placeholder="+91 ... or email" required />
+          </label>
+        </div>
+        <label class="field">
+          <span class="field__label">Requirement</span>
+          <textarea id="inquiry-notes" class="field__input field__textarea" rows="3" placeholder="Capacity, burner model, or service details..."></textarea>
+        </label>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm">Send Inquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="store.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

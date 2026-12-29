@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — SS Enterprise | Since 1996</title>
+  <meta name="description" content="About SS Enterprise — Trusted Combustion Engineering Since 1996, led by Co-Owners Praveen Jaiswal and Diya Jaiswal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <div class="ambient-glow ambient-glow--blue" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--amber" aria-hidden="true"></div>
+
+  <!-- Shared Header -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo_neon.jpg" alt="" class="brand__icon" />
+        <span class="brand__name">SS Enterprise</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link is-active">About Us</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="admin.html" class="nav-link">Management</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <span class="heritage-pill">SINCE 1996</span>
+        <button type="button" class="btn btn--outline btn--sm" data-open-inquiry="General Inquiry">
+          Inquire
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="index.html" class="mobile-nav__link">Home</a>
+      <a href="products.html" class="mobile-nav__link">Products</a>
+      <a href="about.html" class="mobile-nav__link is-active">About Us</a>
+      <a href="contact.html" class="mobile-nav__link">Contact Us</a>
+      <a href="admin.html" class="mobile-nav__link">Management</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container about-hero reveal" style="--delay: 0ms;">
+        <div>
+          <span class="heritage-pill heritage-pill--lg">SINCE 1996</span>
+          <h1 class="page-hero__title" style="margin-top: 14px;">Trusted Combustion Engineering Since 1996</h1>
+          <p class="page-hero__subtitle">
+            SS Enterprise delivers high-efficiency gas burners, oil burners, dual-fuel systems, and OEM spare parts
+            for industrial boilers, furnaces, and thermal processing plants.
+          </p>
+        </div>
+
+        <div class="about-hero__media">
+          <img src="assets/hero_combustion.jpg" alt="SS Enterprise industrial combustion engineering" class="about-hero__img" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="pillars-grid">
+          <article class="pillar-card reveal" style="--delay: 60ms;">
+            <span class="pillar-card__num">01</span>
+            <h2 class="pillar-card__title">Precision Engineering</h2>
+            <p class="pillar-card__desc">
+              Clean flame geometry, low-emission air-fuel mixing, and reliable ignition across Natural Gas, LPG, Light Oil, and Heavy Oil.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal" style="--delay: 120ms;">
+            <span class="pillar-card__num">02</span>
+            <h2 class="pillar-card__title">Genuine Industrial Spares</h2>
+            <p class="pillar-card__desc">
+              Ready stock of machined fuel nozzles, high-voltage igniters, UV flame sensors, and safeguard controllers to minimize plant downtime.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal" style="--delay: 180ms;">
+            <span class="pillar-card__num">03</span>
+            <h2 class="pillar-card__title">Commissioning &amp; Tuning</h2>
+            <p class="pillar-card__desc">
+              On-site flue gas analysis, burner calibration, and structured maintenance logs tailored to your thermal load profile.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="leadership-panel reveal" style="--delay: 80ms;">
+          <span class="section__eyebrow">LEADERSHIP</span>
+          <h2 class="section__title">Co-Owners</h2>
+          <p class="leadership-panel__desc">
+            Guided by hands-on engineering leadership and long-term client partnerships since 1996.
+          </p>
+          <div class="owners-grid">
+            <div class="owner-card">
+              <span class="owner-card__role">CO-OWNER</span>
+              <h3 class="owner-card__name">Praveen Jaiswal</h3>
+            </div>
+            <div class="owner-card">
+              <span class="owner-card__role">CO-OWNER</span>
+              <h3 class="owner-card__name">Diya Jaiswal</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer reveal" style="--delay: 80ms;">
+    <div class="container">
+      <div class="footer__card">
+        <span class="footer__label">CO-OWNERS</span>
+        <div class="footer__owners">
+          <span class="footer__owner">Praveen Jaiswal</span>
+          <span class="footer__dot" aria-hidden="true">•</span>
+          <span class="footer__owner">Diya Jaiswal</span>
+        </div>
+        <p class="footer__heritage">Trusted Combustion Engineering Since 1996</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Modal -->
+  <div id="inquiry-modal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div>
+          <span class="modal__eyebrow">SS ENTERPRISE</span>
+          <h3 class="modal__title" id="modal-title">Request Details</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-modal aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal__subtitle">Share your fuel type, capacity, or spare part requirement.</p>
+      <form id="inquiry-form" class="modal__form">
+        <label class="field">
+          <span class="field__label">Selected System / Topic</span>
+          <input type="text" id="inquiry-topic" class="field__input" readonly />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Your Name</span>
+            <input type="text" id="inquiry-name" class="field__input" placeholder="e.g. Rajesh Sharma" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Phone or Email</span>
+            <input type="text" id="inquiry-contact" class="field__input" placeholder="+91 ... or email" required />
+          </label>
+        </div>
+        <label class="field">
+          <span class="field__label">Requirement</span>
+          <textarea id="inquiry-notes" class="field__input field__textarea" rows="3" placeholder="Capacity, burner model, or service details..."></textarea>
+        </label>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm">Send Inquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="store.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

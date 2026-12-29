@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SS Enterprise — Gas &amp; Oil Burners | Since 1996</title>
+  <meta name="description" content="SS Enterprise — Precision Combustion Systems & Industrial Spares. Gas Burners, Oil Burners, Spare Parts, and Service & Tuning since 1996." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <div class="ambient-glow ambient-glow--blue" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--amber" aria-hidden="true"></div>
+
+  <!-- Shared Header -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo_neon.jpg" alt="" class="brand__icon" />
+        <span class="brand__name">SS Enterprise</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link is-active">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="admin.html" class="nav-link">Management</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <span class="heritage-pill">SINCE 1996</span>
+        <button type="button" class="btn btn--outline btn--sm" data-open-inquiry="General Inquiry">
+          Inquire
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="index.html" class="mobile-nav__link is-active">Home</a>
+      <a href="products.html" class="mobile-nav__link">Products</a>
+      <a href="about.html" class="mobile-nav__link">About Us</a>
+      <a href="contact.html" class="mobile-nav__link">Contact Us</a>
+      <a href="admin.html" class="mobile-nav__link">Management</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- International Editorial Split Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__badges reveal" style="--delay: 0ms;">
+            <span class="heritage-pill heritage-pill--lg">SINCE 1996</span>
+            <span class="hero__eyebrow">GAS &amp; OIL BURNERS</span>
+          </div>
+
+          <h1 class="hero__title reveal" style="--delay: 70ms;">
+            Precision Combustion Systems &amp; Industrial Spares
+          </h1>
+
+          <p class="hero__subtitle reveal" style="--delay: 140ms;">
+            Engineered thermal reliability for Natural Gas, LPG, Dual-Fuel, and Light-to-Heavy Oil industrial applications.
+          </p>
+
+          <div class="hero__actions reveal" style="--delay: 210ms;">
+            <a href="products.html" class="btn btn--primary">
+              <span>Explore Products</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="contact.html" class="btn btn--ghost">
+              Contact Us
+            </a>
+          </div>
+
+          <div class="hero__metrics reveal" style="--delay: 280ms;">
+            <div class="metric">
+              <span class="metric__value">Since 1996</span>
+              <span class="metric__label">Industry Heritage</span>
+            </div>
+            <div class="metric__divider" aria-hidden="true"></div>
+            <div class="metric">
+              <span class="metric__value">Gas &amp; Oil</span>
+              <span class="metric__label">Dual-Fuel Systems</span>
+            </div>
+            <div class="metric__divider" aria-hidden="true"></div>
+            <div class="metric">
+              <span class="metric__value">OEM Spares</span>
+              <span class="metric__label">Field Support</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" style="--delay: 120ms;">
+          <div class="hero__frame">
+            <img
+              src="assets/hero_combustion.jpg"
+              alt="Industrial dual-fuel gas and oil burner assembly in operation"
+              class="hero__photo"
+            />
+            <div class="hero__frame-overlay" aria-hidden="true"></div>
+            <div class="hero__floating-brand">
+              <img src="assets/logo_neon.jpg" alt="SS Enterprise Logo" class="hero__floating-logo" />
+              <div>
+                <span class="hero__floating-title">SS Enterprise</span>
+                <span class="hero__floating-sub">Combustion Engineering</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Systems & Services Showcase -->
+    <section id="offerings" class="section">
+      <div class="container">
+        <div class="section__header reveal" style="--delay: 40ms;">
+          <span class="section__eyebrow">CORE CAPABILITIES</span>
+          <h2 class="section__title">Systems &amp; Services</h2>
+          <p class="section__desc">Industrial-grade burners, genuine spares, and precision field tuning.</p>
+        </div>
+
+        <div class="grid">
+          <a href="products.html?cat=gas" class="card card--blue reveal" style="--delay: 60ms;">
+            <div class="card__media">
+              <img src="assets/card_gas_burner.jpg" alt="Precision natural gas burner head with blue flame jets" class="card__img" />
+              <div class="card__scrim" aria-hidden="true"></div>
+              <span class="card__badge card__badge--blue">GAS SYSTEMS</span>
+            </div>
+            <div class="card__content">
+              <div class="card__head">
+                <h3 class="card__title">Gas Burners</h3>
+                <span class="card__arrow" aria-hidden="true">→</span>
+              </div>
+              <p class="card__meta">Natural Gas &nbsp;•&nbsp; LPG &nbsp;•&nbsp; Dual-Fuel</p>
+            </div>
+          </a>
+
+          <a href="products.html?cat=oil" class="card card--amber reveal" style="--delay: 120ms;">
+            <div class="card__media">
+              <img src="assets/card_oil_burner.jpg" alt="Heavy-oil burner atomizer nozzle with amber combustion glow" class="card__img" />
+              <div class="card__scrim" aria-hidden="true"></div>
+              <span class="card__badge card__badge--amber">OIL SYSTEMS</span>
+            </div>
+            <div class="card__content">
+              <div class="card__head">
+                <h3 class="card__title">Oil Burners</h3>
+                <span class="card__arrow" aria-hidden="true">→</span>
+              </div>
+              <p class="card__meta">Light Oil &nbsp;•&nbsp; Heavy Oil &nbsp;•&nbsp; Atomizers</p>
+            </div>
+          </a>
+
+          <a href="products.html?cat=spares" class="card card--blue reveal" style="--delay: 180ms;">
+            <div class="card__media">
+              <img src="assets/card_spares.jpg" alt="Precision brass fuel nozzles, ceramic igniters, and pressure gauge" class="card__img" />
+              <div class="card__scrim" aria-hidden="true"></div>
+              <span class="card__badge card__badge--blue">GENUINE SPARES</span>
+            </div>
+            <div class="card__content">
+              <div class="card__head">
+                <h3 class="card__title">Spare Parts</h3>
+                <span class="card__arrow" aria-hidden="true">→</span>
+              </div>
+              <p class="card__meta">Nozzles, Igniters &amp; Pressure Sensors</p>
+            </div>
+          </a>
+
+          <button type="button" class="card card--amber reveal" style="--delay: 240ms;" data-open-inquiry="Service & Tuning (Calibration & Logs)">
+            <div class="card__media">
+              <img src="assets/hero_combustion.jpg" alt="Industrial boiler burner commissioning and combustion tuning" class="card__img" />
+              <div class="card__scrim" aria-hidden="true"></div>
+              <span class="card__badge card__badge--amber">FIELD ENGINEERING</span>
+            </div>
+            <div class="card__content">
+              <div class="card__head">
+                <h3 class="card__title">Service &amp; Tuning</h3>
+                <span class="card__arrow" aria-hidden="true">→</span>
+              </div>
+              <p class="card__meta">Air-Fuel Calibration &amp; Maintenance Logs</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- High-Contrast Leadership & Heritage Footer -->
+  <footer id="leadership" class="footer reveal" style="--delay: 80ms;">
+    <div class="container">
+      <div class="footer__card">
+        <span class="footer__label">CO-OWNERS</span>
+        <div class="footer__owners">
+          <span class="footer__owner">Praveen Jaiswal</span>
+          <span class="footer__dot" aria-hidden="true">•</span>
+          <span class="footer__owner">Diya Jaiswal</span>
+        </div>
+        <p class="footer__heritage">Trusted Combustion Engineering Since 1996</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Animated Inquiry Modal -->
+  <div id="inquiry-modal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div>
+          <span class="modal__eyebrow">SS ENTERPRISE</span>
+          <h3 class="modal__title" id="modal-title">Request Details</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-modal aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="modal__subtitle">
+        Share your fuel type, capacity, or spare part requirement.
+      </p>
+
+      <form id="inquiry-form" class="modal__form">
+        <label class="field">
+          <span class="field__label">Selected System / Topic</span>
+          <input type="text" id="inquiry-topic" class="field__input" readonly />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Your Name</span>
+            <input type="text" id="inquiry-name" class="field__input" placeholder="e.g. Rajesh Sharma" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Phone or Email</span>
+            <input type="text" id="inquiry-contact" class="field__input" placeholder="+91 ... or email" required />
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Requirement</span>
+          <textarea id="inquiry-notes" class="field__input field__textarea" rows="3" placeholder="Capacity, burner model, or service details..."></textarea>
+        </label>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm">Send Inquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="store.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

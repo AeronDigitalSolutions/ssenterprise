@@ -164,16 +164,21 @@ const detailModal = document.getElementById('product-detail-modal');
 let detailModalTimer = null;
 let currentPartFilter = 'all';
 
-function openDetailModal(productId) {
+function openDetailModal(groupId) {
   if (!detailModal || !window.SSEStore) return;
-  const products = window.SSEStore.getProducts(false);
-  const item = products.find((p) => p.id === productId);
+  const groups = window.SSEStore.getGroupedCatalog();
+  const item = groups.find((g) => g.id === groupId || (g.variants || []).some((v) => v.id === groupId));
   if (!item) return;
+
+  const variants = item.variants && item.variants.length ? item.variants : [item];
+  const primary = variants[0];
 
   clearTimeout(detailModalTimer);
   document.getElementById('detail-img').src = item.image;
   document.getElementById('detail-img').alt = item.name;
-  document.getElementById('detail-badge').textContent = `${item.sku} · ${item.partType}`;
+  document.getElementById('detail-badge').textContent = variants.length > 1
+    ? `${variants.length} VARIANTS · ${item.partType.toUpperCase()}`
+    : `${primary.sku} · ${item.partType.toUpperCase()}`;
   document.getElementById('detail-title').textContent = item.name;
   document.getElementById('detail-cat').textContent = item.category;
   document.getElementById('detail-desc').textContent = item.description;
@@ -184,7 +189,33 @@ function openDetailModal(productId) {
     setTimeout(() => openModal(item.name), 220);
   };
 
-  const related = window.SSEStore.getRelatedParts(item);
+  // Render Variants / Options section
+  const variantsTitle = document.getElementById('detail-variants-title');
+  const variantsList = document.getElementById('detail-variants-list');
+  if (variantsTitle && variantsList) {
+    variantsTitle.textContent = `Available Variants & Options (${variants.length})`;
+    variantsList.innerHTML = variants.map((v) => `
+      <div class="variant-chip-card">
+        <div>
+          <span class="subpart-row__sku">${v.sku}</span>
+          <strong class="variant-chip-card__name">${v.variantLabel || v.name}</strong>
+        </div>
+        <button type="button" class="btn btn--primary btn--xs" data-inquire-variant="${v.name}">
+          Inquire
+        </button>
+      </div>
+    `).join('');
+
+    variantsList.querySelectorAll('[data-inquire-variant]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const topic = btn.getAttribute('data-inquire-variant');
+        closeDetailModal();
+        setTimeout(() => openModal(topic), 220);
+      });
+    });
+  }
+
+  const related = window.SSEStore.getRelatedParts(primary);
   const subTitle = document.getElementById('detail-sub-title');
   const subList = document.getElementById('detail-sub-list');
 
@@ -244,24 +275,26 @@ function renderProducts() {
 
   const q = (storeSearch?.value || '').trim().toLowerCase();
   const catFilter = storeCatSelect?.value || 'all';
-  const products = window.SSEStore.getProducts(false);
+  const groups = window.SSEStore.getGroupedCatalog();
+  const totalRaw = window.SSEStore.getProducts(false).length;
 
-  const items = products.filter((item) => {
+  const items = groups.filter((item) => {
     if (currentPartFilter !== 'all' && item.partType !== currentPartFilter && item.category !== currentPartFilter) {
       return false;
     }
     if (catFilter !== 'all' && item.category !== catFilter) return false;
     if (!q) return true;
+    const variantText = (item.variants || []).map((v) => `${v.name} ${v.sku}`).join(' ').toLowerCase();
     return (
       item.name.toLowerCase().includes(q) ||
       (item.sku || '').toLowerCase().includes(q) ||
       (item.category || '').toLowerCase().includes(q) ||
-      (item.partType || '').toLowerCase().includes(q)
+      variantText.includes(q)
     );
   });
 
   if (catalogCount) {
-    catalogCount.textContent = `Showing ${items.length} of ${products.length} items — click any product to view its sub-parts`;
+    catalogCount.textContent = `Showing ${items.length} product groups (${totalRaw} total SKUs) — click any product to view variants & sub-parts`;
   }
 
   if (items.length === 0) {
@@ -269,33 +302,38 @@ function renderProducts() {
     return;
   }
 
-  productGrid.innerHTML = items.map((item) => `
-    <article class="product-card product-card--clickable" data-product-id="${item.id}">
-      <div class="product-card__media">
-        <img src="${item.image}" alt="${item.name}" class="product-card__img" />
-        <span class="card__badge card__badge--${item.accent || 'blue'}">${item.badge || 'SYSTEM'}</span>
-      </div>
-      <div class="product-card__body">
-        <div class="product-card__meta-row">
-          <span class="product-card__sku">${item.sku || ''}</span>
-          <span class="product-card__cap">${item.category || ''}</span>
+  productGrid.innerHTML = items.map((item) => {
+    const vCount = (item.variants || []).length;
+    const variantPreview = vCount > 1
+      ? item.variants.slice(0, 3).map((v) => `<span class="spec-chip">${v.variantLabel}</span>`).join('') + (vCount > 3 ? `<span class="spec-chip">+${vCount - 3} more</span>` : '')
+      : (item.specs || []).map((spec) => `<span class="spec-chip">${spec}</span>`).join('');
+
+    return `
+      <article class="product-card product-card--clickable" data-product-id="${item.id}">
+        <div class="product-card__media">
+          <img src="${item.image}" alt="${item.name}" class="product-card__img" />
+          <span class="card__badge card__badge--${item.accent || 'blue'}">${vCount > 1 ? `${vCount} VARIANTS` : (item.badge || 'SYSTEM')}</span>
         </div>
-        <h2 class="product-card__title">${item.name}</h2>
-        <p class="product-card__desc">${item.description}</p>
-        <div class="product-card__specs">
-          ${(item.specs || []).map((spec) => `<span class="spec-chip">${spec}</span>`).join('')}
+        <div class="product-card__body">
+          <div class="product-card__meta-row">
+            <span class="product-card__sku">${vCount > 1 ? `${vCount} Options` : (item.sku || '')}</span>
+            <span class="product-card__cap">${item.category || ''}</span>
+          </div>
+          <h2 class="product-card__title">${item.name}</h2>
+          <p class="product-card__desc">${item.description}</p>
+          <div class="product-card__specs">${variantPreview}</div>
+          <div class="product-card__actions">
+            <button type="button" class="btn btn--outline btn--sm product-card__sub-btn" data-view-parts="${item.id}">
+              ${vCount > 1 ? 'Select Variant' : 'View Sub-Parts'}
+            </button>
+            <button type="button" class="btn btn--primary btn--sm product-card__inq-btn" data-open-inquiry="${item.name}">
+              Inquire Now
+            </button>
+          </div>
         </div>
-        <div class="product-card__actions">
-          <button type="button" class="btn btn--outline btn--sm product-card__sub-btn" data-view-parts="${item.id}">
-            View Sub-Parts
-          </button>
-          <button type="button" class="btn btn--primary btn--sm product-card__inq-btn" data-open-inquiry="${item.name}">
-            Inquire Now
-          </button>
-        </div>
-      </div>
-    </article>
-  `).join('');
+      </article>
+    `;
+  }).join('');
 
   productGrid.querySelectorAll('.product-card').forEach((card) => {
     card.addEventListener('click', (e) => {

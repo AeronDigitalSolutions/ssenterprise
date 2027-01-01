@@ -453,6 +453,54 @@
         : state.products.filter((p) => p.active !== false);
     },
 
+    getGroupedCatalog() {
+      const products = this.getProducts(false);
+      const GROUP_RULES = [
+        { match: (n) => n.startsWith('Gas Pressure Regulator'), groupId: 'grp-gas-reg', groupName: 'Gas Pressure Regulator', variantLabel: (n) => n.replace(/^Gas Pressure Regulator\s*/i, '').replace(/[()]/g, '') || 'Standard' },
+        { match: (n) => n.startsWith('Gas Governor'), groupId: 'grp-gas-gov', groupName: 'Gas Governor', variantLabel: (n) => n.replace(/^Gas Governor\s*/i, '').replace(/[()]/g, '') || 'Standard' },
+        { match: (n) => n === 'Heavy-Duty Burner (4 ft)' || n === 'Burner (5 ft)', groupId: 'grp-hd-burner', groupName: 'Heavy-Duty Burner (4 ft / 5 ft)', variantLabel: (n) => n.includes('4 ft') ? '4 ft Heavy-Duty' : '5 ft Industrial' },
+        { match: (n) => n === 'Oil Burner Pump' || n.startsWith('Fuel Unit / Gear Pump'), groupId: 'grp-oil-pump', groupName: 'Oil Burner & Gear Pump', variantLabel: (n) => n },
+        { match: (n) => n === 'Nozzle Holder' || n === 'Nozzle Assembly', groupId: 'grp-nozzle-assy', groupName: 'Nozzle Holder & Assembly', variantLabel: (n) => n },
+        { match: (n) => n === 'Silicon Ignition Cable (6 mm)' || n.includes('H.T.') || n.includes('Power Cable for Ignition'), groupId: 'grp-ign-cable', groupName: 'Ignition & H.T. Cables', variantLabel: (n) => n },
+        { match: (n) => n.includes('Flame Sensor') || n.includes('Gas Flame Probe'), groupId: 'grp-flame-sensor', groupName: 'Flame Sensor & Probe', variantLabel: (n) => n },
+        { match: (n) => n.includes('Pressure Switch'), groupId: 'grp-press-switch', groupName: 'Air & Gas Pressure Switch', variantLabel: (n) => n },
+        { match: (n) => n === 'Limit Switch' || n === 'Microswitch', groupId: 'grp-limit-switch', groupName: 'Limit & Micro Switches', variantLabel: (n) => n },
+        { match: (n) => n.includes('Pressure Gauge'), groupId: 'grp-press-gauge', groupName: 'Industrial Pressure Gauge', variantLabel: (n) => n },
+        { match: (n) => n.includes('Thermocouple') || n.includes('PT-100') || n.includes('Compensating Wire'), groupId: 'grp-temp-sensor', groupName: 'Thermocouples & RTD Sensors', variantLabel: (n) => n }
+      ];
+
+      const groups = [];
+      const byGroupId = {};
+
+      products.forEach((p) => {
+        const rule = GROUP_RULES.find((r) => r.match(p.name));
+        if (!rule) {
+          groups.push({
+            ...p,
+            variants: [{ ...p, variantLabel: p.capacity || p.partType }]
+          });
+          return;
+        }
+
+        if (!byGroupId[rule.groupId]) {
+          const entry = {
+            ...p,
+            id: rule.groupId,
+            name: rule.groupName,
+            variants: []
+          };
+          byGroupId[rule.groupId] = entry;
+          groups.push(entry);
+        }
+        byGroupId[rule.groupId].variants.push({
+          ...p,
+          variantLabel: rule.variantLabel(p.name)
+        });
+      });
+
+      return groups;
+    },
+
     getRelatedParts(product) {
       const all = this.getProducts(false);
       if (!product) return [];

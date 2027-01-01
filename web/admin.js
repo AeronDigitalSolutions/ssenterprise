@@ -742,12 +742,16 @@
   if (vndForm) {
     vndForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      const phone = document.getElementById('vnd-phone').value.trim();
+      const email = document.getElementById('vnd-email').value.trim();
       const record = {
         id: document.getElementById('vnd-id').value || '',
         name: document.getElementById('vnd-name').value.trim(),
         category: document.getElementById('vnd-category').value,
         contactPerson: document.getElementById('vnd-person').value.trim(),
-        contact: document.getElementById('vnd-contact').value.trim(),
+        phone,
+        email,
+        contact: email ? `${phone} / ${email}` : phone,
         country: document.getElementById('vnd-country').value.trim(),
         gst: document.getElementById('vnd-gst').value.trim(),
         leadDays: Number(document.getElementById('vnd-lead').value || 7),
@@ -792,8 +796,20 @@
       const vendors = window.SSEStore.getVendors();
       downloadCSV(
         'ss-enterprise-vendors.csv',
-        ['ID', 'Name', 'Category', 'Contact Person', 'Contact', 'Country', 'Lead Days', 'Terms', 'Products Supplied', 'Status'],
-        vendors.map((v) => [v.id, v.name, v.category, v.contactPerson, v.contact, v.country, v.leadDays, v.terms, v.productTypes, v.status])
+        ['ID', 'Name', 'Category', 'Contact Person', 'Phone', 'Email', 'Country', 'Lead Days', 'Terms', 'Products Supplied', 'Status'],
+        vendors.map((v) => [
+          v.id,
+          v.name,
+          v.category,
+          v.contactPerson,
+          v.phone || (v.contact ? v.contact.split('/')[0].trim() : ''),
+          v.email || (v.contact && v.contact.includes('/') ? v.contact.split('/')[1].trim() : ''),
+          v.country,
+          v.leadDays,
+          v.terms,
+          v.productTypes,
+          v.status
+        ])
       );
     });
   }
@@ -928,37 +944,46 @@
       return (
         v.name.toLowerCase().includes(q) ||
         v.id.toLowerCase().includes(q) ||
+        (v.phone || '').toLowerCase().includes(q) ||
+        (v.email || '').toLowerCase().includes(q) ||
         (v.contactPerson || '').toLowerCase().includes(q) ||
         (v.productTypes || '').toLowerCase().includes(q)
       );
     });
 
     if (filteredVendors.length === 0) {
-      vndTbody.innerHTML = `<tr><td colspan="7" class="table-empty">No vendors match your filter.</td></tr>`;
+      vndTbody.innerHTML = `<tr><td colspan="8" class="table-empty">No vendors match your filter.</td></tr>`;
     } else {
-      vndTbody.innerHTML = filteredVendors.map((v) => `
-        <tr>
-          <td class="mono">${v.id}</td>
-          <td>
-            <strong>${v.name}</strong>
-            <div class="muted">${v.contactPerson} · ${v.contact}</div>
-            <div class="muted">${v.country || ''} ${v.gst ? `· Tax: ${v.gst}` : ''}</div>
-          </td>
-          <td>${v.category}</td>
-          <td>${v.productTypes}</td>
-          <td>
-            <div>${v.leadDays} days lead</div>
-            <div class="muted">${v.terms}</div>
-          </td>
-          <td><span class="status-pill ${v.status === 'On Hold' ? 'status-pill--warn' : 'status-pill--ok'}">${v.status}</span></td>
-          <td>
-            <div class="row-actions">
-              <button type="button" class="btn btn--outline btn--xs" data-edit-vnd="${v.id}">Edit</button>
-              <button type="button" class="btn btn--danger btn--xs" data-del-vnd="${v.id}">Remove</button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
+      vndTbody.innerHTML = filteredVendors.map((v) => {
+        const phone = v.phone || (v.contact ? v.contact.split('/')[0].trim() : '—');
+        const email = v.email || (v.contact && v.contact.includes('/') ? v.contact.split('/')[1].trim() : '');
+        return `
+          <tr>
+            <td class="mono">${v.id}</td>
+            <td>
+              <strong>${v.name}</strong>
+              <div class="muted">${v.contactPerson}${email ? ` · ${email}` : ''}</div>
+              <div class="muted">${v.country || ''} ${v.gst ? `· Tax: ${v.gst}` : ''}</div>
+            </td>
+            <td class="mono" style="white-space: nowrap;">
+              <a href="tel:${phone.replace(/[^+\d]/g, '')}" class="text-blue" style="text-decoration: none; font-weight: 600;">${phone}</a>
+            </td>
+            <td>${v.category}</td>
+            <td>${v.productTypes}</td>
+            <td>
+              <div>${v.leadDays} days lead</div>
+              <div class="muted">${v.terms}</div>
+            </td>
+            <td><span class="status-pill ${v.status === 'On Hold' ? 'status-pill--warn' : 'status-pill--ok'}">${v.status}</span></td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="btn btn--outline btn--xs" data-edit-vnd="${v.id}">Edit</button>
+                <button type="button" class="btn btn--danger btn--xs" data-del-vnd="${v.id}">Remove</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
 
       vndTbody.querySelectorAll('[data-edit-vnd]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -984,7 +1009,8 @@
     document.getElementById('vnd-name').value = vendor ? vendor.name : '';
     document.getElementById('vnd-category').value = vendor ? vendor.category : (window.SSEStore.getVendorCategories()[0] || '');
     document.getElementById('vnd-person').value = vendor ? vendor.contactPerson || '' : '';
-    document.getElementById('vnd-contact').value = vendor ? vendor.contact || '' : '';
+    document.getElementById('vnd-phone').value = vendor ? (vendor.phone || (vendor.contact ? vendor.contact.split('/')[0].trim() : '')) : '';
+    document.getElementById('vnd-email').value = vendor ? (vendor.email || (vendor.contact && vendor.contact.includes('/') ? vendor.contact.split('/')[1].trim() : '')) : '';
     document.getElementById('vnd-country').value = vendor ? vendor.country || '' : 'India (Domestic)';
     document.getElementById('vnd-gst').value = vendor ? vendor.gst || '' : '';
     document.getElementById('vnd-lead').value = vendor ? vendor.leadDays || 7 : 7;

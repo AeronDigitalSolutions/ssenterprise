@@ -420,6 +420,7 @@
                 <tr>
                   <th>Vendor ID</th>
                   <th>Vendor / Company</th>
+                  <th>Phone</th>
                   <th>Category</th>
                   <th>Products Supplied</th>
                   <th>Lead Time &amp; Terms</th>
@@ -569,17 +570,18 @@
         </div>
         <div class="field-row">
           <label class="field"><span class="field__label">Contact Person *</span><input type="text" id="vnd-person" class="field__input" placeholder="e.g. Rajesh Verma" required /></label>
-          <label class="field"><span class="field__label">Phone / Email *</span><input type="text" id="vnd-contact" class="field__input" placeholder="+91 ... / email" required /></label>
+          <label class="field"><span class="field__label">Phone Number *</span><input type="tel" id="vnd-phone" class="field__input" placeholder="e.g. +91 98112 44019" required /></label>
         </div>
         <div class="field-row">
+          <label class="field"><span class="field__label">Email Address</span><input type="email" id="vnd-email" class="field__input" placeholder="e.g. sales@vendor.com" /></label>
           <label class="field"><span class="field__label">Country / Origin</span><input type="text" id="vnd-country" class="field__input" placeholder="e.g. India / Germany (Import)" /></label>
+        </div>
+        <div class="field-row">
           <label class="field"><span class="field__label">GST / Tax ID</span><input type="text" id="vnd-gst" class="field__input" placeholder="e.g. 27AABCS..." /></label>
-        </div>
-        <div class="field-row">
           <label class="field"><span class="field__label">Lead Time (Days)</span><input type="number" id="vnd-lead" class="field__input" min="1" value="7" /></label>
-          <label class="field"><span class="field__label">Payment Terms</span><input type="text" id="vnd-terms" class="field__input" placeholder="e.g. Net 30 / Advance TT" value="Net 30" /></label>
         </div>
         <div class="field-row">
+          <label class="field"><span class="field__label">Payment Terms</span><input type="text" id="vnd-terms" class="field__input" placeholder="e.g. Net 30 / Advance TT" value="Net 30" /></label>
           <label class="field">
             <span class="field__label">Vendor Status</span>
             <select id="vnd-status" class="field__input">
@@ -588,8 +590,8 @@
               <option value="On Hold">On Hold</option>
             </select>
           </label>
-          <label class="field"><span class="field__label">Product Types Ordered from Vendor *</span><input type="text" id="vnd-products" class="field__input" placeholder="e.g. Gas Multibloc, Regulators, Nozzles" required /></label>
         </div>
+        <label class="field"><span class="field__label">Product Types Ordered from Vendor *</span><input type="text" id="vnd-products" class="field__input" placeholder="e.g. Gas Multibloc, Regulators, Nozzles" required /></label>
         <div class="modal__actions">
           <button type="button" class="btn btn--ghost btn--sm" data-close-vendor-modal>Cancel</button>
           <button type="submit" class="btn btn--primary btn--sm">Save Vendor</button>
@@ -741,9 +743,9 @@
 
   <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
 
-  <script src="store.js?v=8"></script>
-  <script src="app.js?v=8"></script>
-  <script src="hr.js?v=8"></script>
-  <script src="admin.js?v=8"></script>
+  <script src="store.js?v=10"></script>
+  <script src="app.js?v=10"></script>
+  <script src="hr.js?v=10"></script>
+  <script src="admin.js?v=10"></script>
 </body>
 </html>

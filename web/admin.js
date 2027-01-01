@@ -6,8 +6,10 @@
     inventory: { crumb: 'SS ENTERPRISE / OPERATIONS', title: 'Inventory & Stock Management' },
     products: { crumb: 'SS ENTERPRISE / OPERATIONS', title: 'Storefront Product Listing' },
     inquiries: { crumb: 'SS ENTERPRISE / OPERATIONS', title: 'Query Capture & Lead Desk' },
+    hr: { crumb: 'SS ENTERPRISE / PEOPLE', title: 'HR, Grading & Payroll' },
+    vendors: { crumb: 'SS ENTERPRISE / SUPPLY CHAIN', title: 'Vendors & Import Orders' },
     service: { crumb: 'SS ENTERPRISE / ENGINEERING', title: 'Service & Tuning Logs' },
-    procurement: { crumb: 'SS ENTERPRISE / SUPPLY CHAIN', title: 'Reorder & Suppliers' }
+    procurement: { crumb: 'SS ENTERPRISE / SUPPLY CHAIN', title: 'Reorder Queue' }
   };
 
   const sidebar = document.getElementById('admin-sidebar');
@@ -22,12 +24,15 @@
     inventory: document.getElementById('view-inventory'),
     products: document.getElementById('view-products'),
     inquiries: document.getElementById('view-inquiries'),
+    hr: document.getElementById('view-hr'),
+    vendors: document.getElementById('view-vendors'),
     service: document.getElementById('view-service'),
     procurement: document.getElementById('view-procurement')
   };
 
   const navAlertCount = document.getElementById('nav-alert-count');
   const navInqCount = document.getElementById('nav-inq-count');
+  const navImpCount = document.getElementById('nav-imp-count');
   const kpiGrid = document.getElementById('kpi-grid');
   const dashStockHealth = document.getElementById('dash-stock-health');
   const dashAlertsList = document.getElementById('dash-alerts-list');
@@ -48,6 +53,20 @@
   const srvSearch = document.getElementById('srv-search');
   const srvTbody = document.getElementById('service-tbody');
   const procTbody = document.getElementById('procurement-tbody');
+
+  // Vendor & Import elements
+  const vendorKpiGrid = document.getElementById('vendor-kpi-grid');
+  const vndSearch = document.getElementById('vnd-search');
+  const vndCatFilter = document.getElementById('vnd-cat-filter');
+  const vndTbody = document.getElementById('vendors-tbody');
+  const impTbody = document.getElementById('import-orders-tbody');
+  const vndModal = document.getElementById('vendor-modal');
+  const vndModalTitle = document.getElementById('vendor-modal-title');
+  const vndForm = document.getElementById('vendor-form');
+  const impModal = document.getElementById('import-modal');
+  const impForm = document.getElementById('import-form');
+  let vndModalTimer = null;
+  let impModalTimer = null;
 
   const prodModal = document.getElementById('product-modal');
   const prodModalTitle = document.getElementById('product-modal-title');
@@ -103,9 +122,11 @@
     const alerts = products.filter((p) => p.stock <= p.minStock);
     const newInqs = inquiries.filter((i) => i.status === 'New');
     const scheduledSrv = services.filter((s) => s.status === 'Scheduled').length;
+    const pendingImports = window.SSEStore.getImportOrders().filter((o) => o.status !== 'Received').length;
 
     navAlertCount.textContent = String(alerts.length);
     navInqCount.textContent = String(inquiries.length);
+    if (navImpCount) navImpCount.textContent = String(pendingImports);
 
     kpiGrid.innerHTML = `
       <div class="kpi-card">
@@ -695,11 +716,324 @@
     if (typeof showToast === 'function') showToast('Demo data restored.');
   });
 
+  if (vndSearch) vndSearch.addEventListener('input', renderVendorsAndImports);
+  if (vndCatFilter) vndCatFilter.addEventListener('change', renderVendorsAndImports);
+
+  const openVndCatBtn = document.getElementById('open-vnd-cat-btn');
+  if (openVndCatBtn) {
+    openVndCatBtn.addEventListener('click', () => {
+      const name = window.prompt('Enter new Vendor Category name:');
+      if (name && name.trim()) {
+        window.SSEStore.addVendorCategory(name.trim());
+        renderVendorsAndImports();
+        if (typeof showToast === 'function') showToast(`Added vendor category "${name.trim()}".`);
+      }
+    });
+  }
+
+  const openRegVnd = document.getElementById('open-register-vendor');
+  if (openRegVnd) openRegVnd.addEventListener('click', () => openVendorModal(null));
+  document.querySelectorAll('[data-close-vendor-modal]').forEach((el) => el.addEventListener('click', closeVendorModal));
+
+  const openImpBtn = document.getElementById('open-import-order');
+  if (openImpBtn) openImpBtn.addEventListener('click', openImportModal);
+  document.querySelectorAll('[data-close-import-modal]').forEach((el) => el.addEventListener('click', closeImportModal));
+
+  if (vndForm) {
+    vndForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const record = {
+        id: document.getElementById('vnd-id').value || '',
+        name: document.getElementById('vnd-name').value.trim(),
+        category: document.getElementById('vnd-category').value,
+        contactPerson: document.getElementById('vnd-person').value.trim(),
+        contact: document.getElementById('vnd-contact').value.trim(),
+        country: document.getElementById('vnd-country').value.trim(),
+        gst: document.getElementById('vnd-gst').value.trim(),
+        leadDays: Number(document.getElementById('vnd-lead').value || 7),
+        terms: document.getElementById('vnd-terms').value.trim(),
+        status: document.getElementById('vnd-status').value,
+        productTypes: document.getElementById('vnd-products').value.trim()
+      };
+      window.SSEStore.upsertVendor(record);
+      closeVendorModal();
+      renderAll();
+      if (typeof showToast === 'function') showToast(`Saved vendor "${record.name}".`);
+    });
+  }
+
+  if (impForm) {
+    impForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const order = window.SSEStore.addImportOrder({
+        vendorId: document.getElementById('imp-vendor').value,
+        productId: document.getElementById('imp-product').value,
+        qty: Number(document.getElementById('imp-qty').value || 1),
+        unitCost: Number(document.getElementById('imp-cost').value || 0),
+        orderType: document.getElementById('imp-type').value,
+        expectedDate: document.getElementById('imp-eta').value || '—',
+        status: document.getElementById('imp-status').value,
+        notes: document.getElementById('imp-notes').value.trim()
+      });
+      impForm.reset();
+      closeImportModal();
+      renderAll();
+      if (typeof showToast === 'function') {
+        showToast(order.stockSynced
+          ? `Order ${order.id} received & +${order.qty} units added to Inventory!`
+          : `Import request ${order.id} created.`);
+      }
+    });
+  }
+
+  const exportVndCsv = document.getElementById('export-vnd-csv');
+  if (exportVndCsv) {
+    exportVndCsv.addEventListener('click', () => {
+      const vendors = window.SSEStore.getVendors();
+      downloadCSV(
+        'ss-enterprise-vendors.csv',
+        ['ID', 'Name', 'Category', 'Contact Person', 'Contact', 'Country', 'Lead Days', 'Terms', 'Products Supplied', 'Status'],
+        vendors.map((v) => [v.id, v.name, v.category, v.contactPerson, v.contact, v.country, v.leadDays, v.terms, v.productTypes, v.status])
+      );
+    });
+  }
+
+  function renderVendorsAndImports() {
+    if (!vndTbody || !impTbody) return;
+    const categories = window.SSEStore.getVendorCategories();
+    const vendors = window.SSEStore.getVendors();
+    const orders = window.SSEStore.getImportOrders();
+    const products = window.SSEStore.getProducts(true);
+
+    const vMap = {};
+    vendors.forEach((v) => { vMap[v.id] = v; });
+    const pMap = {};
+    products.forEach((p) => { pMap[p.id] = p; });
+
+    // Populate vendor category dropdowns
+    const prevCat = vndCatFilter.value || 'all';
+    const catOpts = categories.map((c) => `<option value="${c}">${c}</option>`).join('');
+    vndCatFilter.innerHTML = `<option value="all">All Vendor Categories</option>` + catOpts;
+    vndCatFilter.value = prevCat;
+    document.getElementById('vnd-category').innerHTML = catOpts;
+
+    // Populate import modal selects
+    document.getElementById('imp-vendor').innerHTML = vendors.map((v) => `<option value="${v.id}">${v.name} (${v.category})</option>`).join('');
+    document.getElementById('imp-product').innerHTML = products.map((p) => `<option value="${p.id}">${p.sku} — ${p.name} (Stock: ${p.stock})</option>`).join('');
+
+    // Vendor KPIs
+    const pendingOrders = orders.filter((o) => o.status !== 'Received');
+    const syncedOrders = orders.filter((o) => o.stockSynced);
+    const totalImportVal = orders.reduce((s, o) => s + Number(o.qty || 0) * Number(o.unitCost || 0), 0);
+
+    vendorKpiGrid.innerHTML = `
+      <div class="kpi-card">
+        <span class="kpi-card__label">REGISTERED VENDORS</span>
+        <span class="kpi-card__value">${vendors.length}</span>
+        <span class="kpi-card__sub">${categories.length} vendor categories</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-card__label">OPEN IMPORT / POs</span>
+        <span class="kpi-card__value text-amber">${pendingOrders.length}</span>
+        <span class="kpi-card__sub">Awaiting arrival &amp; sync</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-card__label">INVENTORY SYNCED</span>
+        <span class="kpi-card__value text-blue">${syncedOrders.length}</span>
+        <span class="kpi-card__sub">Received &amp; added to stock</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-card__label">PROCUREMENT VALUE</span>
+        <span class="kpi-card__value">${formatINR(totalImportVal)}</span>
+        <span class="kpi-card__sub">Total PO &amp; import value</span>
+      </div>
+    `;
+
+    // Render Import Orders
+    if (orders.length === 0) {
+      impTbody.innerHTML = `<tr><td colspan="9" class="table-empty">No import or purchase requests yet.</td></tr>`;
+    } else {
+      impTbody.innerHTML = orders.map((o) => {
+        const v = vMap[o.vendorId];
+        const p = pMap[o.productId];
+        const total = Number(o.qty || 0) * Number(o.unitCost || 0);
+        return `
+          <tr>
+            <td class="mono">${o.id}</td>
+            <td><strong>${v ? v.name : o.vendorId}</strong></td>
+            <td>
+              <strong>${p ? p.name : o.productId}</strong>
+              <div class="muted">${p ? p.sku : ''} ${o.notes ? `· ${o.notes}` : ''}</div>
+            </td>
+            <td><strong>${o.qty}</strong></td>
+            <td>${formatINR(total)}</td>
+            <td>
+              <div>${o.orderType}</div>
+              <div class="muted">ETA: ${o.expectedDate}</div>
+            </td>
+            <td>
+              <select class="field__input inq-status-select" data-imp-status="${o.id}" aria-label="Order status">
+                ${['Requested', 'In Transit', 'Customs', 'Received'].map((st) => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </td>
+            <td>
+              ${o.stockSynced
+                ? `<span class="status-pill status-pill--ok">Synced (+${o.qty})</span>`
+                : `<button type="button" class="btn btn--primary btn--xs" data-receive-imp="${o.id}">Mark Received &amp; Sync</button>`}
+            </td>
+            <td>
+              <button type="button" class="btn btn--danger btn--xs" data-del-imp="${o.id}">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      impTbody.querySelectorAll('[data-imp-status]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          const res = window.SSEStore.updateImportOrderStatus(sel.getAttribute('data-imp-status'), sel.value);
+          renderAll();
+          if (res && res.syncedNow && typeof showToast === 'function') {
+            showToast(`Order marked Received — +${res.order.qty} units added to Inventory!`);
+          } else if (typeof showToast === 'function') {
+            showToast(`Order status updated to ${sel.value}.`);
+          }
+        });
+      });
+
+      impTbody.querySelectorAll('[data-receive-imp]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const res = window.SSEStore.updateImportOrderStatus(btn.getAttribute('data-receive-imp'), 'Received');
+          renderAll();
+          if (res && res.syncedNow && typeof showToast === 'function') {
+            showToast(`Received! +${res.order.qty} units automatically added to Inventory.`);
+          }
+        });
+      });
+
+      impTbody.querySelectorAll('[data-del-imp]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          window.SSEStore.deleteImportOrder(btn.getAttribute('data-del-imp'));
+          renderAll();
+          if (typeof showToast === 'function') showToast('Import request deleted.');
+        });
+      });
+    }
+
+    // Render Registered Vendors
+    const q = (vndSearch.value || '').trim().toLowerCase();
+    const catFilter = vndCatFilter.value;
+    const filteredVendors = vendors.filter((v) => {
+      if (catFilter !== 'all' && v.category !== catFilter) return false;
+      if (!q) return true;
+      return (
+        v.name.toLowerCase().includes(q) ||
+        v.id.toLowerCase().includes(q) ||
+        (v.contactPerson || '').toLowerCase().includes(q) ||
+        (v.productTypes || '').toLowerCase().includes(q)
+      );
+    });
+
+    if (filteredVendors.length === 0) {
+      vndTbody.innerHTML = `<tr><td colspan="7" class="table-empty">No vendors match your filter.</td></tr>`;
+    } else {
+      vndTbody.innerHTML = filteredVendors.map((v) => `
+        <tr>
+          <td class="mono">${v.id}</td>
+          <td>
+            <strong>${v.name}</strong>
+            <div class="muted">${v.contactPerson} · ${v.contact}</div>
+            <div class="muted">${v.country || ''} ${v.gst ? `· Tax: ${v.gst}` : ''}</div>
+          </td>
+          <td>${v.category}</td>
+          <td>${v.productTypes}</td>
+          <td>
+            <div>${v.leadDays} days lead</div>
+            <div class="muted">${v.terms}</div>
+          </td>
+          <td><span class="status-pill ${v.status === 'On Hold' ? 'status-pill--warn' : 'status-pill--ok'}">${v.status}</span></td>
+          <td>
+            <div class="row-actions">
+              <button type="button" class="btn btn--outline btn--xs" data-edit-vnd="${v.id}">Edit</button>
+              <button type="button" class="btn btn--danger btn--xs" data-del-vnd="${v.id}">Remove</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      vndTbody.querySelectorAll('[data-edit-vnd]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = window.SSEStore.getVendors().find((x) => x.id === btn.getAttribute('data-edit-vnd'));
+          if (v) openVendorModal(v);
+        });
+      });
+
+      vndTbody.querySelectorAll('[data-del-vnd]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          window.SSEStore.deleteVendor(btn.getAttribute('data-del-vnd'));
+          renderAll();
+          if (typeof showToast === 'function') showToast('Vendor removed.');
+        });
+      });
+    }
+  }
+
+  function openVendorModal(vendor = null) {
+    clearTimeout(vndModalTimer);
+    vndModalTitle.textContent = vendor ? `Edit ${vendor.name}` : 'Register New Vendor';
+    document.getElementById('vnd-id').value = vendor ? vendor.id : '';
+    document.getElementById('vnd-name').value = vendor ? vendor.name : '';
+    document.getElementById('vnd-category').value = vendor ? vendor.category : (window.SSEStore.getVendorCategories()[0] || '');
+    document.getElementById('vnd-person').value = vendor ? vendor.contactPerson || '' : '';
+    document.getElementById('vnd-contact').value = vendor ? vendor.contact || '' : '';
+    document.getElementById('vnd-country').value = vendor ? vendor.country || '' : 'India (Domestic)';
+    document.getElementById('vnd-gst').value = vendor ? vendor.gst || '' : '';
+    document.getElementById('vnd-lead').value = vendor ? vendor.leadDays || 7 : 7;
+    document.getElementById('vnd-terms').value = vendor ? vendor.terms || 'Net 30' : 'Net 30';
+    document.getElementById('vnd-status').value = vendor ? vendor.status || 'Approved' : 'Approved';
+    document.getElementById('vnd-products').value = vendor ? vendor.productTypes || '' : '';
+
+    vndModal.hidden = false;
+    vndModal.classList.remove('is-closing');
+    vndModal.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => vndModal.classList.add('is-open'));
+  }
+
+  function closeVendorModal() {
+    if (vndModal.hidden || vndModal.classList.contains('is-closing')) return;
+    vndModal.classList.remove('is-open');
+    vndModal.classList.add('is-closing');
+    vndModal.setAttribute('aria-hidden', 'true');
+    vndModalTimer = setTimeout(() => {
+      vndModal.hidden = true;
+      vndModal.classList.remove('is-closing');
+    }, 280);
+  }
+
+  function openImportModal() {
+    clearTimeout(impModalTimer);
+    impModal.hidden = false;
+    impModal.classList.remove('is-closing');
+    impModal.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(() => impModal.classList.add('is-open'));
+  }
+
+  function closeImportModal() {
+    if (impModal.hidden || impModal.classList.contains('is-closing')) return;
+    impModal.classList.remove('is-open');
+    impModal.classList.add('is-closing');
+    impModal.setAttribute('aria-hidden', 'true');
+    impModalTimer = setTimeout(() => {
+      impModal.hidden = true;
+      impModal.classList.remove('is-closing');
+    }, 280);
+  }
+
   function renderAll() {
     renderDashboard();
     renderInventory();
     renderProductListing();
     renderInquiries();
+    renderVendorsAndImports();
     renderServiceLogs();
     renderProcurement();
   }

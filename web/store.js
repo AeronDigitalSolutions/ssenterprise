@@ -1,5 +1,5 @@
 (function (window) {
-  const STORAGE_KEY = 'sse_enterprise_store_v5';
+  const STORAGE_KEY = 'sse_enterprise_store_v6';
 
   const RAW_CATALOG = [
     [1, 'Main Part', 'Burner Assemblies', 'Gas Burner Assembly'],
@@ -308,6 +308,96 @@
     }
   ];
 
+  const DEFAULT_VENDOR_CATEGORIES = [
+    'OEM Burner & Gas Train',
+    'Nozzles & Mechanical Spares',
+    'Ignition & Controls',
+    'Sensors & Instrumentation',
+    'Pipes, Valves & Fittings'
+  ];
+
+  const DEFAULT_VENDORS = [
+    {
+      id: 'VND-201',
+      name: 'EuroTherm Combustion GmbH',
+      category: 'OEM Burner & Gas Train',
+      contactPerson: 'Markus Weber',
+      contact: '+49 89 4120 880 / export@eurotherm.de',
+      country: 'Germany (Import)',
+      gst: 'DE-88120491',
+      leadDays: 18,
+      terms: 'LC / 30 Days',
+      productTypes: 'Gas Multibloc, Gas Pressure Regulators, Gas Burner Assembly',
+      status: 'Preferred'
+    },
+    {
+      id: 'VND-202',
+      name: 'Precision Nozzle & Atomizer Works',
+      category: 'Nozzles & Mechanical Spares',
+      contactPerson: 'Karan Malhotra',
+      contact: '+91 98112 44019 / sales@precisionnozzle.in',
+      country: 'India (Domestic)',
+      gst: '27AABCP9012K1Z5',
+      leadDays: 5,
+      terms: 'Net 30',
+      productTypes: 'Oil Burner Nozzle, Nozzle Holder, Diffuser Disk, Oil Seal',
+      status: 'Approved'
+    },
+    {
+      id: 'VND-203',
+      name: 'Brahma Ignition & Controls Italy',
+      category: 'Ignition & Controls',
+      contactPerson: 'Elena Rossi',
+      contact: '+39 045 615 2900 / orders@brahma-ctrl.it',
+      country: 'Italy (Import)',
+      gst: 'IT-009218402',
+      leadDays: 14,
+      terms: 'Advance TT',
+      productTypes: 'Sequence Controller, Ignition Transformer, Flame Sensor, Solenoid Coil',
+      status: 'Preferred'
+    },
+    {
+      id: 'VND-204',
+      name: 'Radix Sensors & Gauges Pvt Ltd',
+      category: 'Sensors & Instrumentation',
+      contactPerson: 'Priya Nair',
+      contact: '+91 98204 77103 / priya@radixgauges.in',
+      country: 'India (Domestic)',
+      gst: '27AAACR4410M1Z2',
+      leadDays: 4,
+      terms: 'Net 15',
+      productTypes: 'J-Type Thermocouple, K-Type Thermocouple, PT-100 RTD, Pressure Gauge',
+      status: 'Approved'
+    }
+  ];
+
+  const DEFAULT_IMPORT_ORDERS = [
+    {
+      id: 'IMP-501',
+      vendorId: 'VND-201',
+      productId: 'item-10',
+      qty: 10,
+      unitCost: 13200,
+      orderType: 'Import Shipment',
+      expectedDate: '2027-01-12',
+      status: 'In Transit',
+      stockSynced: false,
+      notes: 'Air freight batch #ET-902 via Mumbai customs'
+    },
+    {
+      id: 'IMP-502',
+      vendorId: 'VND-203',
+      productId: 'item-26',
+      qty: 8,
+      unitCost: 11500,
+      orderType: 'Import Shipment',
+      expectedDate: '2027-01-08',
+      status: 'Requested',
+      stockSynced: false,
+      notes: 'Urgent ignition transformer restock'
+    }
+  ];
+
   function nowTimestamp() {
     const d = new Date();
     const pad = (n) => String(n).padStart(2, '0');
@@ -320,6 +410,9 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.products) && Array.isArray(parsed.inquiries)) {
+          if (!Array.isArray(parsed.vendorCategories)) parsed.vendorCategories = [...DEFAULT_VENDOR_CATEGORIES];
+          if (!Array.isArray(parsed.vendors)) parsed.vendors = JSON.parse(JSON.stringify(DEFAULT_VENDORS));
+          if (!Array.isArray(parsed.importOrders)) parsed.importOrders = JSON.parse(JSON.stringify(DEFAULT_IMPORT_ORDERS));
           return parsed;
         }
       }
@@ -330,8 +423,13 @@
       products: buildDefaultProducts(),
       inquiries: JSON.parse(JSON.stringify(DEFAULT_INQUIRIES)),
       serviceLogs: JSON.parse(JSON.stringify(DEFAULT_SERVICE_LOGS)),
+      vendorCategories: [...DEFAULT_VENDOR_CATEGORIES],
+      vendors: JSON.parse(JSON.stringify(DEFAULT_VENDORS)),
+      importOrders: JSON.parse(JSON.stringify(DEFAULT_IMPORT_ORDERS)),
       nextInqNum: 1003,
-      nextSrvNum: 303
+      nextSrvNum: 303,
+      nextVndNum: 205,
+      nextImpNum: 503
     };
     saveState(initial);
     return initial;
@@ -497,13 +595,113 @@
       saveState(state);
     },
 
+    getVendorCategories() {
+      return loadState().vendorCategories || [...DEFAULT_VENDOR_CATEGORIES];
+    },
+
+    addVendorCategory(name) {
+      const state = loadState();
+      const clean = (name || '').trim();
+      if (!clean) return;
+      if (!state.vendorCategories.includes(clean)) {
+        state.vendorCategories.push(clean);
+        saveState(state);
+      }
+    },
+
+    getVendors() {
+      return loadState().vendors || [];
+    },
+
+    upsertVendor(vendor) {
+      const state = loadState();
+      const id = vendor.id || `VND-${state.nextVndNum || (200 + state.vendors.length + 1)}`;
+      if (!vendor.id) state.nextVndNum = (state.nextVndNum || 205) + 1;
+      const record = { ...vendor, id };
+      const idx = state.vendors.findIndex((v) => v.id === id);
+      if (idx >= 0) state.vendors[idx] = record;
+      else state.vendors.unshift(record);
+      saveState(state);
+      return record;
+    },
+
+    deleteVendor(id) {
+      const state = loadState();
+      state.vendors = (state.vendors || []).filter((v) => v.id !== id);
+      saveState(state);
+    },
+
+    getImportOrders() {
+      return loadState().importOrders || [];
+    },
+
+    addImportOrder(order) {
+      const state = loadState();
+      const num = state.nextImpNum || (500 + state.importOrders.length + 1);
+      state.nextImpNum = num + 1;
+      const entry = {
+        id: `IMP-${num}`,
+        vendorId: order.vendorId,
+        productId: order.productId,
+        qty: Math.max(1, Number(order.qty || 1)),
+        unitCost: Number(order.unitCost || 0),
+        orderType: order.orderType || 'Import Shipment',
+        expectedDate: order.expectedDate || '—',
+        status: order.status || 'Requested',
+        stockSynced: false,
+        notes: order.notes || ''
+      };
+      // If created already Received, immediately sync inventory!
+      if (entry.status === 'Received') {
+        const prod = state.products.find((p) => p.id === entry.productId);
+        if (prod) {
+          prod.stock = Math.max(0, Number(prod.stock || 0) + entry.qty);
+          prod.updatedAt = nowTimestamp();
+          entry.stockSynced = true;
+        }
+      }
+      state.importOrders.unshift(entry);
+      saveState(state);
+      return entry;
+    },
+
+    updateImportOrderStatus(orderId, newStatus) {
+      const state = loadState();
+      const order = (state.importOrders || []).find((o) => o.id === orderId);
+      if (!order) return null;
+      order.status = newStatus;
+      let syncedNow = false;
+      if (newStatus === 'Received' && !order.stockSynced) {
+        const prod = state.products.find((p) => p.id === order.productId);
+        if (prod) {
+          prod.stock = Math.max(0, Number(prod.stock || 0) + Number(order.qty || 0));
+          prod.updatedAt = nowTimestamp();
+          order.stockSynced = true;
+          syncedNow = true;
+        }
+      }
+      saveState(state);
+      return { order, syncedNow };
+    },
+
+    deleteImportOrder(orderId) {
+      const state = loadState();
+      state.importOrders = (state.importOrders || []).filter((o) => o.id !== orderId);
+      saveState(state);
+    },
+
     resetDefaults() {
       const fresh = {
         products: buildDefaultProducts(),
         inquiries: JSON.parse(JSON.stringify(DEFAULT_INQUIRIES)),
         serviceLogs: JSON.parse(JSON.stringify(DEFAULT_SERVICE_LOGS)),
+        vendorCategories: [...DEFAULT_VENDOR_CATEGORIES],
+        vendors: JSON.parse(JSON.stringify(DEFAULT_VENDORS)),
+        importOrders: JSON.parse(JSON.stringify(DEFAULT_IMPORT_ORDERS)),
         nextInqNum: 1003,
-        nextSrvNum: 303
+        nextSrvNum: 303,
+        nextVndNum: 205,
+        nextImpNum: 503
       };
       saveState(fresh);
       return fresh;

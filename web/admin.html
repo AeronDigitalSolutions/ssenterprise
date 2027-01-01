@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Management Console — SS Enterprise</title>
-  <meta name="description" content="SS Enterprise Operations Console — Dashboard, Inventory Management, Product Catalog, Query Capture, and Service Logs." />
+  <meta name="description" content="SS Enterprise Operations Console — Dashboard, Inventory, Product Listing, Query Capture, HR & Payroll, Vendors & Imports, and Service Logs." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body class="console-body">
   <div class="console-layout">
-    <!-- Left Sidebar Menu -->
-    <aside class="sidebar" id="admin-sidebar" aria-label="Management navigation">
+    <!-- Persistent Left Sidebar Menu -->
+    <aside class="sidebar no-print" id="admin-sidebar" aria-label="Management navigation">
       <div class="sidebar__brand">
         <img src="assets/logo_neon.jpg" alt="" class="sidebar__logo" />
         <div>
@@ -48,6 +48,18 @@
           <span class="sidebar__badge sidebar__badge--blue" id="nav-inq-count">0</span>
         </button>
 
+        <span class="sidebar__group">PEOPLE &amp; VENDORS</span>
+        <button type="button" class="sidebar__item" data-view="hr">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>HR &amp; Payroll</span>
+        </button>
+
+        <button type="button" class="sidebar__item" data-view="vendors">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+          <span>Vendors &amp; Imports</span>
+          <span class="sidebar__badge sidebar__badge--blue" id="nav-imp-count">0</span>
+        </button>
+
         <span class="sidebar__group">ENGINEERING &amp; SUPPLY</span>
         <button type="button" class="sidebar__item" data-view="service">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
@@ -55,13 +67,12 @@
         </button>
 
         <button type="button" class="sidebar__item" data-view="procurement">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
-          <span>Reorder &amp; Suppliers</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reorder Queue</span>
         </button>
       </nav>
 
       <div class="sidebar__footer">
-        <a href="hr.html" class="sidebar__link">HR &amp; Payroll Module →</a>
         <a href="index.html" class="sidebar__link">← Back to Website</a>
         <a href="products.html" class="sidebar__link">View Storefront</a>
         <div class="sidebar__owners">
@@ -71,12 +82,12 @@
       </div>
     </aside>
 
-    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <div class="sidebar-backdrop no-print" id="sidebar-backdrop" hidden></div>
 
     <!-- Main Console Workspace -->
     <div class="console-main">
       <!-- Top Bar -->
-      <header class="console-topbar">
+      <header class="console-topbar no-print">
         <div class="console-topbar__left">
           <button type="button" class="nav-toggle console-menu-btn" id="sidebar-open" aria-label="Open management menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -99,8 +110,44 @@
         <section id="view-dashboard" class="console-view">
           <div class="kpi-grid" id="kpi-grid"></div>
 
+          <!-- Management Module Tiles -->
+          <div class="module-tiles-section">
+            <span class="section__eyebrow">MANAGEMENT MODULES</span>
+            <div class="module-tiles-grid">
+              <button type="button" class="module-tile" data-jump-view="inventory">
+                <span class="module-tile__tag module-tile__tag--amber">STOCK</span>
+                <strong>Inventory &amp; Stock</strong>
+                <span>72 SKUs, bays &amp; alerts</span>
+              </button>
+              <button type="button" class="module-tile" data-jump-view="products">
+                <span class="module-tile__tag module-tile__tag--blue">CATALOG</span>
+                <strong>Product Listing</strong>
+                <span>Storefront items &amp; pricing</span>
+              </button>
+              <button type="button" class="module-tile" data-jump-view="inquiries">
+                <span class="module-tile__tag module-tile__tag--blue">LEADS</span>
+                <strong>Query Capture</strong>
+                <span>Contact &amp; modal inquiries</span>
+              </button>
+              <button type="button" class="module-tile" data-jump-view="hr">
+                <span class="module-tile__tag module-tile__tag--gold">PEOPLE</span>
+                <strong>HR &amp; Payroll</strong>
+                <span>Grading, offs &amp; salary slips</span>
+              </button>
+              <button type="button" class="module-tile" data-jump-view="vendors">
+                <span class="module-tile__tag module-tile__tag--amber">SUPPLY</span>
+                <strong>Vendors &amp; Imports</strong>
+                <span>Vendors, POs &amp; stock sync</span>
+              </button>
+              <button type="button" class="module-tile" data-jump-view="service">
+                <span class="module-tile__tag module-tile__tag--blue">FIELD</span>
+                <strong>Service &amp; Tuning</strong>
+                <span>Boiler &amp; burner visits</span>
+              </button>
+            </div>
+          </div>
+
           <div class="dash-grid">
-            <!-- Stock Health & Category Valuation -->
             <div class="dash-card">
               <div class="dash-card__head">
                 <div>
@@ -112,19 +159,17 @@
               <div id="dash-stock-health"></div>
             </div>
 
-            <!-- Low Stock Reorder Alerts -->
             <div class="dash-card">
               <div class="dash-card__head">
                 <div>
                   <span class="section__eyebrow">ACTION REQUIRED</span>
                   <h2 class="dash-card__title">Reorder Alerts</h2>
                 </div>
-                <button type="button" class="btn btn--outline btn--xs" data-jump-view="procurement">Reorder Queue →</button>
+                <button type="button" class="btn btn--outline btn--xs" data-jump-view="vendors">Order from Vendor →</button>
               </div>
               <div id="dash-alerts-list"></div>
             </div>
 
-            <!-- Recent Captured Queries -->
             <div class="dash-card dash-card--wide">
               <div class="dash-card__head">
                 <div>
@@ -223,7 +268,171 @@
           <div id="inquiries-list" class="inquiries-list"></div>
         </section>
 
-        <!-- VIEW 5: SERVICE & TUNING LOGS -->
+        <!-- VIEW 5: HR & PAYROLL (Embedded inside Management Console) -->
+        <section id="view-hr" class="console-view" hidden>
+          <div class="kpi-grid no-print" id="hr-kpi-grid" style="margin-top: 0; margin-bottom: 18px;"></div>
+
+          <div class="panel-toolbar no-print">
+            <div class="admin-tabs" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;" role="tablist" aria-label="HR Sections">
+              <button type="button" class="admin-tab is-active" data-hr-tab="employees" role="tab" aria-selected="true">Employees &amp; Onboarding</button>
+              <button type="button" class="admin-tab" data-hr-tab="categories" role="tab" aria-selected="false">Categories &amp; Grading</button>
+              <button type="button" class="admin-tab" data-hr-tab="appraisal" role="tab" aria-selected="false">Yearly Salary Decision</button>
+              <button type="button" class="admin-tab" data-hr-tab="slips" role="tab" aria-selected="false">Salary Slips</button>
+            </div>
+            <div class="row-actions" style="margin-left: auto;">
+              <button type="button" class="btn btn--outline btn--sm" id="open-category-btn">+ New Category</button>
+              <button type="button" class="btn btn--primary btn--sm" id="open-onboard-btn">+ Onboard Employee</button>
+            </div>
+          </div>
+
+          <div id="hr-panel-employees" class="hr-panel">
+            <div class="panel-toolbar">
+              <input type="search" id="emp-search" class="field__input toolbar-search" placeholder="Search employee by name, ID, role, or category..." />
+              <select id="emp-cat-filter" class="field__input toolbar-select" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+              </select>
+              <button type="button" class="btn btn--primary btn--sm" id="open-onboard-btn-2">+ New Employee</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Emp ID</th>
+                    <th>Employee</th>
+                    <th>Category / Grade</th>
+                    <th>Requested Salary</th>
+                    <th>Approved Annual</th>
+                    <th>Monthly Offs</th>
+                    <th>Perf. Grade</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="employees-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="hr-panel-categories" class="hr-panel" hidden>
+            <div class="panel-toolbar">
+              <span class="muted">Define employee categories, base yearly salary bands, and monthly paid offs.</span>
+              <button type="button" class="btn btn--primary btn--sm" id="open-category-btn-2" style="margin-left: auto;">+ Create New Category</button>
+            </div>
+            <div id="categories-grid" class="categories-grid"></div>
+          </div>
+
+          <div id="hr-panel-appraisal" class="hr-panel" hidden>
+            <div class="dash-card" style="margin-bottom: 18px;">
+              <div class="grade-rules-grid">
+                <div class="grade-rule"><span class="grade-badge grade-badge--aplus">Grade A+</span><strong>+15% Annual Hike</strong><span class="muted">Exceptional leadership</span></div>
+                <div class="grade-rule"><span class="grade-badge grade-badge--a">Grade A</span><strong>+10% Annual Hike</strong><span class="muted">Exceeds SLA targets</span></div>
+                <div class="grade-rule"><span class="grade-badge grade-badge--b">Grade B</span><strong>+6% Annual Hike</strong><span class="muted">Meets expectations</span></div>
+                <div class="grade-rule"><span class="grade-badge grade-badge--c">Grade C</span><strong>+3% Annual Hike</strong><span class="muted">Baseline adjustment</span></div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Category</th>
+                    <th>Requested (Yr)</th>
+                    <th>Current Approved (Yr)</th>
+                    <th>Performance Grade</th>
+                    <th>Decided Next Year</th>
+                    <th>Monthly Est.</th>
+                    <th>Apply</th>
+                  </tr>
+                </thead>
+                <tbody id="appraisal-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="hr-panel-slips" class="hr-panel" hidden>
+            <div class="slips-layout">
+              <div class="dash-card no-print">
+                <span class="section__eyebrow">PAYROLL GENERATOR</span>
+                <h2 class="dash-card__title" style="margin-bottom: 14px;">Generate Monthly Salary Slip</h2>
+                <form id="slip-form" class="modal__form">
+                  <label class="field"><span class="field__label">Select Employee</span><select id="slip-emp" class="field__input" required></select></label>
+                  <div class="field-row">
+                    <label class="field"><span class="field__label">Pay Month</span><input type="month" id="slip-month" class="field__input" required /></label>
+                    <label class="field"><span class="field__label">Offs Taken</span><input type="number" id="slip-offs-taken" class="field__input" min="0" max="31" value="0" required /></label>
+                  </div>
+                  <label class="field"><span class="field__label">Bonus / Field Allowance (₹)</span><input type="number" id="slip-bonus" class="field__input" min="0" step="100" value="0" /></label>
+                  <div class="slip-btn-row">
+                    <button type="submit" class="btn btn--primary btn--sm">Save &amp; Record Slip</button>
+                    <button type="button" class="btn btn--outline btn--sm" id="print-slip-btn">Print / Save PDF</button>
+                  </div>
+                </form>
+                <div class="slip-history">
+                  <h3 class="slip-history__title">Generated Slip History</h3>
+                  <div id="slip-history-list" class="slip-history__list"></div>
+                </div>
+              </div>
+              <div class="payslip-sheet" id="payslip-preview"></div>
+            </div>
+          </div>
+          <button type="button" id="hr-reset-btn" hidden></button>
+        </section>
+
+        <!-- VIEW 6: VENDORS & IMPORT ORDERS -->
+        <section id="view-vendors" class="console-view" hidden>
+          <div class="kpi-grid" id="vendor-kpi-grid" style="margin-top: 0; margin-bottom: 18px;"></div>
+
+          <div class="panel-toolbar">
+            <input type="search" id="vnd-search" class="field__input toolbar-search" placeholder="Search vendors by name, ID, contact, or products supplied..." />
+            <select id="vnd-cat-filter" class="field__input toolbar-select" aria-label="Filter by vendor category">
+              <option value="all">All Vendor Categories</option>
+            </select>
+            <button type="button" class="btn btn--outline btn--sm" id="open-vnd-cat-btn">+ Vendor Category</button>
+            <button type="button" class="btn btn--outline btn--sm" id="open-register-vendor">+ Register Vendor</button>
+            <button type="button" class="btn btn--primary btn--sm" id="open-import-order">+ Request Import / PO</button>
+          </div>
+
+          <h2 class="dash-card__title" style="margin: 8px 0 12px;">Import &amp; Purchase Requests (Auto-Updates Inventory on Receipt)</h2>
+          <div class="table-wrap" style="margin-bottom: 24px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Vendor</th>
+                  <th>Product Ordered</th>
+                  <th>Qty</th>
+                  <th>Total Cost</th>
+                  <th>Type / ETA</th>
+                  <th>Status</th>
+                  <th>Inventory Sync</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="import-orders-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="panel-toolbar" style="justify-content: space-between; align-items: center;">
+            <h2 class="dash-card__title" style="margin: 0;">Registered Vendors Directory</h2>
+            <button type="button" class="btn btn--outline btn--sm" id="export-vnd-csv">Export Vendors CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Vendor ID</th>
+                  <th>Vendor / Company</th>
+                  <th>Category</th>
+                  <th>Products Supplied</th>
+                  <th>Lead Time &amp; Terms</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="vendors-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW 7: SERVICE & TUNING LOGS -->
         <section id="view-service" class="console-view" hidden>
           <div class="panel-toolbar">
             <input type="search" id="srv-search" class="field__input toolbar-search" placeholder="Search by client, burner model, or technician..." />
@@ -249,7 +458,7 @@
           </div>
         </section>
 
-        <!-- VIEW 6: REORDER & SUPPLIERS -->
+        <!-- VIEW 8: REORDER QUEUE -->
         <section id="view-procurement" class="console-view" hidden>
           <div class="table-wrap">
             <table class="data-table">
@@ -273,7 +482,7 @@
   </div>
 
   <!-- Add / Edit Product Modal -->
-  <div id="product-modal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+  <div id="product-modal" class="modal no-print" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
     <div class="modal__backdrop" data-close-product-modal></div>
     <div class="modal__panel modal__panel--lg">
       <div class="modal__header">
@@ -283,20 +492,12 @@
         </div>
         <button type="button" class="modal__close" data-close-product-modal aria-label="Close modal">✕</button>
       </div>
-
       <form id="product-form" class="modal__form" style="margin-top: 14px;">
         <input type="hidden" id="prod-id" />
         <div class="field-row">
-          <label class="field">
-            <span class="field__label">Product Name *</span>
-            <input type="text" id="prod-name" class="field__input" placeholder="e.g. SS-G600 Gas Burner" required />
-          </label>
-          <label class="field">
-            <span class="field__label">SKU *</span>
-            <input type="text" id="prod-sku" class="field__input" placeholder="e.g. SSE-G600" required />
-          </label>
+          <label class="field"><span class="field__label">Product Name *</span><input type="text" id="prod-name" class="field__input" required /></label>
+          <label class="field"><span class="field__label">SKU *</span><input type="text" id="prod-sku" class="field__input" required /></label>
         </div>
-
         <div class="field-row">
           <label class="field">
             <span class="field__label">Category *</span>
@@ -311,73 +512,36 @@
               <option value="Gauges, Temperature Sensors & Timers">Gauges, Sensors &amp; Timers</option>
             </select>
           </label>
-          <label class="field">
-            <span class="field__label">Badge Label</span>
-            <input type="text" id="prod-badge" class="field__input" placeholder="e.g. GAS SYSTEMS" />
-          </label>
+          <label class="field"><span class="field__label">Badge Label</span><input type="text" id="prod-badge" class="field__input" /></label>
         </div>
-
         <div class="field-row">
-          <label class="field">
-            <span class="field__label">Capacity / Rating</span>
-            <input type="text" id="prod-capacity" class="field__input" placeholder="e.g. 150 – 600 kW" />
-          </label>
-          <label class="field">
-            <span class="field__label">Unit Price (₹)</span>
-            <input type="number" id="prod-price" class="field__input" min="0" step="100" value="50000" required />
-          </label>
+          <label class="field"><span class="field__label">Capacity / Rating</span><input type="text" id="prod-capacity" class="field__input" /></label>
+          <label class="field"><span class="field__label">Unit Price (₹)</span><input type="number" id="prod-price" class="field__input" min="0" step="100" value="50000" required /></label>
         </div>
-
         <div class="field-row">
-          <label class="field">
-            <span class="field__label">Stock Quantity</span>
-            <input type="number" id="prod-stock" class="field__input" min="0" value="10" required />
-          </label>
-          <label class="field">
-            <span class="field__label">Min Stock (Alert Level)</span>
-            <input type="number" id="prod-min-stock" class="field__input" min="0" value="4" required />
-          </label>
+          <label class="field"><span class="field__label">Stock Quantity</span><input type="number" id="prod-stock" class="field__input" min="0" value="10" required /></label>
+          <label class="field"><span class="field__label">Min Stock</span><input type="number" id="prod-min-stock" class="field__input" min="0" value="4" required /></label>
         </div>
-
         <div class="field-row">
-          <label class="field">
-            <span class="field__label">Warehouse Bay / Rack</span>
-            <input type="text" id="prod-location" class="field__input" placeholder="e.g. Bay A-03" />
-          </label>
-          <label class="field">
-            <span class="field__label">Supplier / OEM</span>
-            <input type="text" id="prod-supplier" class="field__input" placeholder="e.g. SS Precision Works" />
-          </label>
+          <label class="field"><span class="field__label">Warehouse Bay</span><input type="text" id="prod-location" class="field__input" /></label>
+          <label class="field"><span class="field__label">Supplier / OEM</span><input type="text" id="prod-supplier" class="field__input" /></label>
         </div>
-
         <div class="field-row">
           <label class="field">
             <span class="field__label">Product Image</span>
             <select id="prod-image" class="field__input">
-              <option value="assets/card_gas_burner.jpg">Gas Burner Nozzle</option>
-              <option value="assets/prod_dual_fuel.jpg">Dual-Fuel Monoblock</option>
-              <option value="assets/card_oil_burner.jpg">Oil Atomizer</option>
-              <option value="assets/hero_combustion.jpg">Industrial Boiler Burner</option>
-              <option value="assets/card_spares.jpg">OEM Nozzles &amp; Gauges</option>
-              <option value="assets/prod_controller.jpg">Flame Safeguard &amp; Igniter</option>
+              <option value="assets/products/01_Gas_Burner_Assembly.png?v=6">Gas Burner Assembly</option>
+              <option value="assets/products/02_Oil_Burner_Assembly.png?v=6">Oil Burner Assembly</option>
+              <option value="assets/products/05_Gas_Multibloc.png?v=6">Gas Multibloc</option>
+              <option value="assets/products/11_Sequence_Controller.png?v=6">Sequence Controller</option>
+              <option value="assets/products/15_Oil_Burner_Nozzle.png?v=6">Oil Burner Nozzle</option>
+              <option value="assets/products/31_Pressure_Gauge.png?v=6">Pressure Gauge</option>
             </select>
           </label>
-          <label class="field">
-            <span class="field__label">Specs (comma-separated)</span>
-            <input type="text" id="prod-specs" class="field__input" placeholder="Natural Gas, Low NOx, Modulating" />
-          </label>
+          <label class="field"><span class="field__label">Specs (comma-separated)</span><input type="text" id="prod-specs" class="field__input" /></label>
         </div>
-
-        <label class="field">
-          <span class="field__label">Description *</span>
-          <textarea id="prod-desc" class="field__input field__textarea" rows="3" placeholder="Technical summary shown on the Products page..." required></textarea>
-        </label>
-
-        <label class="checkbox-field">
-          <input type="checkbox" id="prod-active" checked />
-          <span>Publish on Storefront (`products.html`)</span>
-        </label>
-
+        <label class="field"><span class="field__label">Description *</span><textarea id="prod-desc" class="field__input field__textarea" rows="3" required></textarea></label>
+        <label class="checkbox-field"><input type="checkbox" id="prod-active" checked /><span>Publish on Storefront (`products.html`)</span></label>
         <div class="modal__actions">
           <button type="button" class="btn btn--ghost btn--sm" data-close-product-modal>Cancel</button>
           <button type="submit" class="btn btn--primary btn--sm">Save Product</button>
@@ -386,8 +550,102 @@
     </div>
   </div>
 
+  <!-- Register / Edit Vendor Modal -->
+  <div id="vendor-modal" class="modal no-print" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="vendor-modal-title">
+    <div class="modal__backdrop" data-close-vendor-modal></div>
+    <div class="modal__panel modal__panel--lg">
+      <div class="modal__header">
+        <div>
+          <span class="modal__eyebrow">VENDOR DIRECTORY</span>
+          <h3 class="modal__title" id="vendor-modal-title">Register New Vendor</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-vendor-modal aria-label="Close modal">✕</button>
+      </div>
+      <form id="vendor-form" class="modal__form" style="margin-top: 14px;">
+        <input type="hidden" id="vnd-id" />
+        <div class="field-row">
+          <label class="field"><span class="field__label">Vendor / Company Name *</span><input type="text" id="vnd-name" class="field__input" placeholder="e.g. Suntec Pumps Europe" required /></label>
+          <label class="field"><span class="field__label">Vendor Category *</span><select id="vnd-category" class="field__input" required></select></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span class="field__label">Contact Person *</span><input type="text" id="vnd-person" class="field__input" placeholder="e.g. Rajesh Verma" required /></label>
+          <label class="field"><span class="field__label">Phone / Email *</span><input type="text" id="vnd-contact" class="field__input" placeholder="+91 ... / email" required /></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span class="field__label">Country / Origin</span><input type="text" id="vnd-country" class="field__input" placeholder="e.g. India / Germany (Import)" /></label>
+          <label class="field"><span class="field__label">GST / Tax ID</span><input type="text" id="vnd-gst" class="field__input" placeholder="e.g. 27AABCS..." /></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span class="field__label">Lead Time (Days)</span><input type="number" id="vnd-lead" class="field__input" min="1" value="7" /></label>
+          <label class="field"><span class="field__label">Payment Terms</span><input type="text" id="vnd-terms" class="field__input" placeholder="e.g. Net 30 / Advance TT" value="Net 30" /></label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Vendor Status</span>
+            <select id="vnd-status" class="field__input">
+              <option value="Preferred">Preferred</option>
+              <option value="Approved">Approved</option>
+              <option value="On Hold">On Hold</option>
+            </select>
+          </label>
+          <label class="field"><span class="field__label">Product Types Ordered from Vendor *</span><input type="text" id="vnd-products" class="field__input" placeholder="e.g. Gas Multibloc, Regulators, Nozzles" required /></label>
+        </div>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-close-vendor-modal>Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm">Save Vendor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Import / Purchase Request Modal -->
+  <div id="import-modal" class="modal no-print" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal__backdrop" data-close-import-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div>
+          <span class="modal__eyebrow">PROCUREMENT &amp; IMPORTS</span>
+          <h3 class="modal__title" id="import-modal-title">Request Import / Purchase Order</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-import-modal aria-label="Close modal">✕</button>
+      </div>
+      <form id="import-form" class="modal__form" style="margin-top: 14px;">
+        <label class="field"><span class="field__label">Select Vendor *</span><select id="imp-vendor" class="field__input" required></select></label>
+        <label class="field"><span class="field__label">Select Product (Syncs with Inventory) *</span><select id="imp-product" class="field__input" required></select></label>
+        <div class="field-row">
+          <label class="field"><span class="field__label">Order Quantity *</span><input type="number" id="imp-qty" class="field__input" min="1" value="10" required /></label>
+          <label class="field"><span class="field__label">Unit Cost (₹)</span><input type="number" id="imp-cost" class="field__input" min="0" step="100" value="12000" required /></label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Order Type</span>
+            <select id="imp-type" class="field__input">
+              <option value="Import Shipment">Import Shipment</option>
+              <option value="Domestic PO">Domestic PO</option>
+            </select>
+          </label>
+          <label class="field"><span class="field__label">Expected Arrival</span><input type="date" id="imp-eta" class="field__input" /></label>
+        </div>
+        <label class="field">
+          <span class="field__label">Initial Status</span>
+          <select id="imp-status" class="field__input">
+            <option value="Requested">Requested</option>
+            <option value="In Transit">In Transit</option>
+            <option value="Customs">Customs / Inspection</option>
+            <option value="Received">Received (Update Inventory Immediately)</option>
+          </select>
+        </label>
+        <label class="field"><span class="field__label">Shipment / Reference Notes</span><textarea id="imp-notes" class="field__input field__textarea" rows="2" placeholder="Airway bill, customs ref, or port details..."></textarea></label>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-close-import-modal>Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm">Submit Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Log Service Visit Modal -->
-  <div id="service-modal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+  <div id="service-modal" class="modal no-print" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
     <div class="modal__backdrop" data-close-service-modal></div>
     <div class="modal__panel">
       <div class="modal__header">
@@ -397,49 +655,18 @@
         </div>
         <button type="button" class="modal__close" data-close-service-modal aria-label="Close modal">✕</button>
       </div>
-
       <form id="service-form" class="modal__form" style="margin-top: 14px;">
-        <label class="field">
-          <span class="field__label">Client / Plant Name *</span>
-          <input type="text" id="srv-client" class="field__input" placeholder="e.g. Bharat Forge Thermal Unit" required />
-        </label>
-
+        <label class="field"><span class="field__label">Client / Plant Name *</span><input type="text" id="srv-client" class="field__input" required /></label>
         <div class="field-row">
-          <label class="field">
-            <span class="field__label">Burner System *</span>
-            <input type="text" id="srv-burner" class="field__input" placeholder="e.g. SS-DF850 Dual-Fuel" required />
-          </label>
-          <label class="field">
-            <span class="field__label">Technician</span>
-            <select id="srv-tech" class="field__input">
-              <option>Praveen Jaiswal</option>
-              <option>Diya Jaiswal</option>
-              <option>Field Team</option>
-            </select>
-          </label>
+          <label class="field"><span class="field__label">Burner System *</span><input type="text" id="srv-burner" class="field__input" required /></label>
+          <label class="field"><span class="field__label">Technician</span><select id="srv-tech" class="field__input"><option>Praveen Jaiswal</option><option>Diya Jaiswal</option><option>Field Team</option></select></label>
         </div>
-
-        <label class="field">
-          <span class="field__label">Service Scope *</span>
-          <input type="text" id="srv-type" class="field__input" placeholder="e.g. Flue Gas Tuning & Calibration" required />
-        </label>
-
+        <label class="field"><span class="field__label">Service Scope *</span><input type="text" id="srv-type" class="field__input" required /></label>
         <div class="field-row">
-          <label class="field">
-            <span class="field__label">Service Date</span>
-            <input type="date" id="srv-date" class="field__input" required />
-          </label>
-          <label class="field">
-            <span class="field__label">Next Service Due</span>
-            <input type="date" id="srv-next" class="field__input" />
-          </label>
+          <label class="field"><span class="field__label">Service Date</span><input type="date" id="srv-date" class="field__input" required /></label>
+          <label class="field"><span class="field__label">Next Service Due</span><input type="date" id="srv-next" class="field__input" /></label>
         </div>
-
-        <label class="field">
-          <span class="field__label">Combustion Readings / Notes</span>
-          <textarea id="srv-notes" class="field__input field__textarea" rows="2" placeholder="O2 %, CO ppm, nozzle replacement notes..."></textarea>
-        </label>
-
+        <label class="field"><span class="field__label">Combustion Readings / Notes</span><textarea id="srv-notes" class="field__input field__textarea" rows="2"></textarea></label>
         <div class="modal__actions">
           <button type="button" class="btn btn--ghost btn--sm" data-close-service-modal>Cancel</button>
           <button type="submit" class="btn btn--primary btn--sm">Save Service Log</button>
@@ -448,10 +675,75 @@
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <!-- HR Modals (Onboard Employee + Create Category) -->
+  <div id="emp-modal" class="modal no-print" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="emp-modal-title">
+    <div class="modal__backdrop" data-close-emp-modal></div>
+    <div class="modal__panel modal__panel--lg">
+      <div class="modal__header">
+        <div><span class="modal__eyebrow">EMPLOYEE ONBOARDING</span><h3 class="modal__title" id="emp-modal-title">Onboard New Employee</h3></div>
+        <button type="button" class="modal__close" data-close-emp-modal aria-label="Close modal">✕</button>
+      </div>
+      <form id="emp-form" class="modal__form" style="margin-top: 14px;">
+        <input type="hidden" id="emp-id" />
+        <div class="field-row">
+          <label class="field"><span class="field__label">Full Name *</span><input type="text" id="emp-name" class="field__input" required /></label>
+          <label class="field"><span class="field__label">Role / Designation *</span><input type="text" id="emp-role" class="field__input" required /></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span class="field__label">Phone / Email *</span><input type="text" id="emp-contact" class="field__input" required /></label>
+          <label class="field"><span class="field__label">Joining Date</span><input type="date" id="emp-joined" class="field__input" required /></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span class="field__label">Employee Category / Grade *</span><select id="emp-category" class="field__input" required></select></label>
+          <label class="field"><span class="field__label">Performance Grade</span><select id="emp-grade" class="field__input"><option value="A+">A+ (+15%)</option><option value="A">A (+10%)</option><option value="B" selected>B (+6%)</option><option value="C">C (+3%)</option></select></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span class="field__label">Salary They Want (₹ / Year) *</span><input type="number" id="emp-requested" class="field__input" min="0" step="1000" value="420000" required /></label>
+          <label class="field"><span class="field__label">Approved Annual Salary (₹ / Year) *</span><input type="number" id="emp-approved" class="field__input" min="0" step="1000" value="420000" required /></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span class="field__label">Allowed Offs / Month *</span><input type="number" id="emp-offs-allowed" class="field__input" min="0" max="15" value="4" required /></label>
+          <label class="field"><span class="field__label">Offs Taken This Month</span><input type="number" id="emp-offs-taken" class="field__input" min="0" max="31" value="0" required /></label>
+        </div>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-close-emp-modal>Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-  <script src="store.js?v=6"></script>
-  <script src="app.js?v=6"></script>
-  <script src="admin.js?v=6"></script>
+  <div id="cat-modal" class="modal no-print" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title">
+    <div class="modal__backdrop" data-close-cat-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div><span class="modal__eyebrow">GRADING SYSTEM</span><h3 class="modal__title" id="cat-modal-title">Create Employee Category</h3></div>
+        <button type="button" class="modal__close" data-close-cat-modal aria-label="Close modal">✕</button>
+      </div>
+      <form id="cat-form" class="modal__form" style="margin-top: 14px;">
+        <input type="hidden" id="cat-id" />
+        <div class="field-row">
+          <label class="field"><span class="field__label">Grade Code *</span><input type="text" id="cat-code" class="field__input" required /></label>
+          <label class="field"><span class="field__label">Category Name *</span><input type="text" id="cat-name" class="field__input" required /></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span class="field__label">Base Annual Salary (₹ / Yr) *</span><input type="number" id="cat-base-annual" class="field__input" min="0" step="5000" value="480000" required /></label>
+          <label class="field"><span class="field__label">Monthly Paid Offs *</span><input type="number" id="cat-offs" class="field__input" min="0" max="15" value="4" required /></label>
+        </div>
+        <label class="field"><span class="field__label">Department / Scope</span><input type="text" id="cat-desc" class="field__input" /></label>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-close-cat-modal>Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="store.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+  <script src="hr.js?v=8"></script>
+  <script src="admin.js?v=8"></script>
 </body>
 </html>

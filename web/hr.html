@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR &amp; Payroll — SS Enterprise | Since 1998</title>
+  <meta name="description" content="SS Enterprise HR Module — Employee Onboarding, Grading & Categories, Yearly Salary Decisions, Monthly Offs, and Salary Slips." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body>
+  <div class="ambient-glow ambient-glow--blue" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--amber" aria-hidden="true"></div>
+
+  <!-- Shared Header -->
+  <header class="navbar no-print">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo_neon.jpg" alt="" class="brand__icon" />
+        <span class="brand__name">SS Enterprise</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact Us</a>
+        <a href="hr.html" class="nav-link is-active">HR</a>
+        <a href="admin.html" class="nav-link">Management</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <span class="heritage-pill">SINCE 1998</span>
+        <button type="button" class="btn btn--primary btn--sm" id="open-onboard-btn">
+          + Onboard Employee
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="index.html" class="mobile-nav__link">Home</a>
+      <a href="products.html" class="mobile-nav__link">Products</a>
+      <a href="about.html" class="mobile-nav__link">About Us</a>
+      <a href="contact.html" class="mobile-nav__link">Contact Us</a>
+      <a href="hr.html" class="mobile-nav__link is-active">HR</a>
+      <a href="admin.html" class="mobile-nav__link">Management</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero no-print">
+      <div class="container">
+        <div class="page-hero__top reveal" style="--delay: 0ms;">
+          <div>
+            <span class="section__eyebrow">PEOPLE &amp; PAYROLL</span>
+            <h1 class="page-hero__title">HR, Grading &amp; Salary Module</h1>
+            <p class="page-hero__subtitle">
+              Onboard employees, define categories &amp; grading tiers, track monthly offs, decide yearly salaries, and generate printable salary slips.
+            </p>
+          </div>
+          <div class="admin-top-actions">
+            <button type="button" class="btn btn--outline btn--sm" id="open-category-btn">+ New Category</button>
+            <button type="button" class="btn btn--outline btn--sm" id="hr-reset-btn">Reset Demo</button>
+          </div>
+        </div>
+
+        <!-- HR KPI Strip -->
+        <div class="kpi-grid reveal" style="--delay: 60ms;" id="hr-kpi-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <!-- HR Module Tabs -->
+        <div class="admin-tabs no-print" role="tablist" aria-label="HR Sections">
+          <button type="button" class="admin-tab is-active" data-hr-tab="employees" role="tab" aria-selected="true">
+            Employees &amp; Onboarding
+          </button>
+          <button type="button" class="admin-tab" data-hr-tab="categories" role="tab" aria-selected="false">
+            Categories &amp; Grading
+          </button>
+          <button type="button" class="admin-tab" data-hr-tab="appraisal" role="tab" aria-selected="false">
+            Yearly Salary Decision
+          </button>
+          <button type="button" class="admin-tab" data-hr-tab="slips" role="tab" aria-selected="false">
+            Salary Slips
+          </button>
+        </div>
+
+        <!-- TAB 1: EMPLOYEES & ONBOARDING -->
+        <div id="hr-panel-employees" class="hr-panel">
+          <div class="panel-toolbar">
+            <input type="search" id="emp-search" class="field__input toolbar-search" placeholder="Search employee by name, ID, role, or category..." />
+            <select id="emp-cat-filter" class="field__input toolbar-select" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+            </select>
+            <button type="button" class="btn btn--primary btn--sm" id="open-onboard-btn-2">+ New Employee</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Emp ID</th>
+                  <th>Employee</th>
+                  <th>Category / Grade</th>
+                  <th>Requested Salary</th>
+                  <th>Approved Annual</th>
+                  <th>Monthly Offs</th>
+                  <th>Perf. Grade</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="employees-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: CATEGORIES & GRADING -->
+        <div id="hr-panel-categories" class="hr-panel" hidden>
+          <div class="panel-toolbar">
+            <span class="muted">Define employee categories, base yearly salary bands, monthly paid offs, and annual increment rules.</span>
+            <button type="button" class="btn btn--primary btn--sm" id="open-category-btn-2" style="margin-left: auto;">+ Create New Category</button>
+          </div>
+
+          <div id="categories-grid" class="categories-grid"></div>
+        </div>
+
+        <!-- TAB 3: YEARLY SALARY DECISION -->
+        <div id="hr-panel-appraisal" class="hr-panel" hidden>
+          <div class="dash-card" style="margin-bottom: 18px;">
+            <div class="dash-card__head">
+              <div>
+                <span class="section__eyebrow">GRADING ENGINE</span>
+                <h2 class="dash-card__title">Annual Salary Decision Rules</h2>
+              </div>
+            </div>
+            <div class="grade-rules-grid">
+              <div class="grade-rule">
+                <span class="grade-badge grade-badge--aplus">Grade A+</span>
+                <strong>+15% Annual Hike</strong>
+                <span class="muted">Exceptional field/plant leadership</span>
+              </div>
+              <div class="grade-rule">
+                <span class="grade-badge grade-badge--a">Grade A</span>
+                <strong>+10% Annual Hike</strong>
+                <span class="muted">Exceeds combustion &amp; SLA targets</span>
+              </div>
+              <div class="grade-rule">
+                <span class="grade-badge grade-badge--b">Grade B</span>
+                <strong>+6% Annual Hike</strong>
+                <span class="muted">Meets standard expectations</span>
+              </div>
+              <div class="grade-rule">
+                <span class="grade-badge grade-badge--c">Grade C</span>
+                <strong>+3% Annual Hike</strong>
+                <span class="muted">Standard baseline adjustment</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Category</th>
+                  <th>Requested (Yr)</th>
+                  <th>Current Approved (Yr)</th>
+                  <th>Performance Grade</th>
+                  <th>Decided Next Year (Yr)</th>
+                  <th>Monthly Net Est.</th>
+                  <th>Apply</th>
+                </tr>
+              </thead>
+              <tbody id="appraisal-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4: SALARY SLIPS -->
+        <div id="hr-panel-slips" class="hr-panel" hidden>
+          <div class="slips-layout">
+            <div class="dash-card no-print">
+              <span class="section__eyebrow">PAYROLL GENERATOR</span>
+              <h2 class="dash-card__title" style="margin-bottom: 14px;">Generate Monthly Salary Slip</h2>
+
+              <form id="slip-form" class="modal__form">
+                <label class="field">
+                  <span class="field__label">Select Employee</span>
+                  <select id="slip-emp" class="field__input" required></select>
+                </label>
+
+                <div class="field-row">
+                  <label class="field">
+                    <span class="field__label">Pay Month</span>
+                    <input type="month" id="slip-month" class="field__input" required />
+                  </label>
+                  <label class="field">
+                    <span class="field__label">Offs Taken This Month</span>
+                    <input type="number" id="slip-offs-taken" class="field__input" min="0" max="31" value="0" required />
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span class="field__label">Bonus / Field Allowance (₹)</span>
+                  <input type="number" id="slip-bonus" class="field__input" min="0" step="100" value="0" />
+                </label>
+
+                <div class="slip-btn-row">
+                  <button type="submit" class="btn btn--primary btn--sm">Save &amp; Record Slip</button>
+                  <button type="button" class="btn btn--outline btn--sm" id="print-slip-btn">Print / Save PDF</button>
+                </div>
+              </form>
+
+              <div class="slip-history">
+                <h3 class="slip-history__title">Generated Slip History</h3>
+                <div id="slip-history-list" class="slip-history__list"></div>
+              </div>
+            </div>
+
+            <!-- Printable Salary Slip Preview -->
+            <div class="payslip-sheet" id="payslip-preview">
+              <!-- Populated by hr.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print reveal" style="--delay: 80ms;">
+    <div class="container">
+      <div class="footer__card">
+        <span class="footer__label">CO-OWNERS</span>
+        <div class="footer__owners">
+          <span class="footer__owner">Praveen Jaiswal</span>
+          <span class="footer__dot" aria-hidden="true">•</span>
+          <span class="footer__owner">Diya Jaiswal</span>
+        </div>
+        <p class="footer__heritage">Trusted Combustion Engineering Since 1998</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Onboard / Edit Employee Modal -->
+  <div id="emp-modal" class="modal no-print" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="emp-modal-title">
+    <div class="modal__backdrop" data-close-emp-modal></div>
+    <div class="modal__panel modal__panel--lg">
+      <div class="modal__header">
+        <div>
+          <span class="modal__eyebrow">EMPLOYEE ONBOARDING</span>
+          <h3 class="modal__title" id="emp-modal-title">Onboard New Employee</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-emp-modal aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="emp-form" class="modal__form" style="margin-top: 14px;">
+        <input type="hidden" id="emp-id" />
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Full Name *</span>
+            <input type="text" id="emp-name" class="field__input" placeholder="e.g. Rohan Deshmukh" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Role / Designation *</span>
+            <input type="text" id="emp-role" class="field__input" placeholder="e.g. Senior Burner Technician" required />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Phone / Email *</span>
+            <input type="text" id="emp-contact" class="field__input" placeholder="+91 ... or email" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Joining Date</span>
+            <input type="date" id="emp-joined" class="field__input" required />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Employee Category / Grade *</span>
+            <select id="emp-category" class="field__input" required></select>
+          </label>
+          <label class="field">
+            <span class="field__label">Performance Grade</span>
+            <select id="emp-grade" class="field__input">
+              <option value="A+">A+ (+15%)</option>
+              <option value="A">A (+10%)</option>
+              <option value="B" selected>B (+6%)</option>
+              <option value="C">C (+3%)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Salary They Want (₹ / Year) *</span>
+            <input type="number" id="emp-requested" class="field__input" min="0" step="1000" value="420000" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Approved Annual Salary (₹ / Year) *</span>
+            <input type="number" id="emp-approved" class="field__input" min="0" step="1000" value="420000" required />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Allowed Offs / Month *</span>
+            <input type="number" id="emp-offs-allowed" class="field__input" min="0" max="15" value="4" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Offs Taken This Month</span>
+            <input type="number" id="emp-offs-taken" class="field__input" min="0" max="31" value="1" required />
+          </label>
+        </div>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-close-emp-modal>Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm">Save Employee</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create / Edit Employee Category Modal -->
+  <div id="cat-modal" class="modal no-print" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title">
+    <div class="modal__backdrop" data-close-cat-modal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <div>
+          <span class="modal__eyebrow">GRADING SYSTEM</span>
+          <h3 class="modal__title" id="cat-modal-title">Create Employee Category</h3>
+        </div>
+        <button type="button" class="modal__close" data-close-cat-modal aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="cat-form" class="modal__form" style="margin-top: 14px;">
+        <input type="hidden" id="cat-id" />
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Grade Code *</span>
+            <input type="text" id="cat-code" class="field__input" placeholder="e.g. G-1" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Category Name *</span>
+            <input type="text" id="cat-name" class="field__input" placeholder="e.g. Senior Engineer" required />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">Base Annual Salary (₹ / Yr) *</span>
+            <input type="number" id="cat-base-annual" class="field__input" min="0" step="5000" value="480000" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Monthly Paid Offs *</span>
+            <input type="number" id="cat-offs" class="field__input" min="0" max="15" value="4" required />
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Department / Scope</span>
+          <input type="text" id="cat-desc" class="field__input" placeholder="e.g. Boiler commissioning, flue gas tuning & supervision" />
+        </label>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-close-cat-modal>Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js?v=7"></script>
+  <script src="hr.js?v=7"></script>
+</body>
+</html>
